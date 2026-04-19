@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu College of Engineering (TCE)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#dbdad6",
+                        "secondary-fixed": "#ffe088",
+                        "on-error-container": "#93000a",
+                        "outline": "#74777f",
+                        "tertiary-fixed-dim": "#e5c285",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5b4312",
+                        "on-secondary-fixed-variant": "#574500",
+                        "background": "#faf9f5",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#745c00",
+                        "on-background": "#1b1c1a",
+                        "secondary-fixed-dim": "#e9c349",
+                        "error": "#ba1a1a",
+                        "secondary": "#735c00",
+                        "on-tertiary-fixed": "#271900",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#485f84",
+                        "primary-fixed": "#d5e3ff",
+                        "inverse-on-surface": "#f2f1ed",
+                        "tertiary-fixed": "#ffdea7",
+                        "outline-variant": "#c4c6cf",
+                        "inverse-primary": "#afc8f2",
+                        "on-surface-variant": "#44474e",
+                        "surface": "#faf9f5",
+                        "surface-bright": "#faf9f5",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#2a1b00",
+                        "on-primary-fixed": "#001b3b",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1b1c1a",
+                        "on-secondary-fixed": "#241a00",
+                        "primary-container": "#001e40",
+                        "surface-variant": "#e3e2df",
+                        "surface-container-low": "#f4f4f0",
+                        "on-tertiary-container": "#9f814b",
+                        "surface-container-highest": "#e3e2df",
+                        "primary-fixed-dim": "#afc8f2",
+                        "on-primary-container": "#6f87ae",
+                        "on-primary-fixed-variant": "#2f476b",
+                        "primary": "#000511",
+                        "surface-container-high": "#e9e8e4",
+                        "secondary-container": "#fed65b",
+                        "surface-container": "#efeeea",
+                        "tertiary": "#070400",
+                        "inverse-surface": "#2f312e"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "lg": "2px",
+                        "xl": "4px",
+                        "full": "4px"
+                    },
+                    fontFamily: {
+                        headline: ["Noto Serif", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .texture-overlay {
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.02"/%3E%3C/svg%3E');
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .reveal-delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .reveal-delay-300 {
+            transition-delay: 300ms;
+        }
+
+        /* Mobile Menu Utilities */
+        #mobile-menu {
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.open {
+            max-height: 500px;
+            /* Adjust according to content size */
+            opacity: 1;
+        }
+
+        /* Navbar Scrolled State */
+        nav.scrolled {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+
+        /* Apply Button Hover Animation */
+        .apply-btn {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .apply-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #735c00;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-out;
+            z-index: -1;
+        }
+
+        .apply-btn:hover::after {
+            transform: translateY(0);
+        }
+
+        /* ── Department Drawer ── */
+        #dept-drawer {
+            transform: translateX(100%);
+            transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
+        }
+        #dept-drawer.open { transform: translateX(0); }
+        #drawer-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        #drawer-backdrop.open { opacity: 1; pointer-events: all; }
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        .accordion-body.open { max-height: 2000px; }
+        .accordion-icon { transition: transform 0.3s ease; }
+        .dept-card { cursor: pointer; }
+
+        /* Animated Campus Background */
+        .campus-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .campus-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.12;
+            animation: kenBurns 28s ease-in-out infinite alternate;
+            transform-origin: center center;
+            filter: blur(1px) saturate(0.65);
+        }
+        @keyframes kenBurns {
+            0%   { transform: scale(1)    translateX(0)     translateY(0); }
+            33%  { transform: scale(1.06) translateX(-1%)   translateY(-1%); }
+            66%  { transform: scale(1.04) translateX(1%)    translateY(0.5%); }
+            100% { transform: scale(1.08) translateX(-0.5%) translateY(-1.5%); }
+        }
+        .campus-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(250,249,245,0.93) 0%, rgba(250,249,245,0.82) 50%, rgba(250,249,245,0.93) 100%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface text-on-surface font-body antialiased relative selection:bg-secondary selection:text-on-secondary">
+    <!-- Animated Academics Background -->
+    <div class="campus-bg">
+        <img src="academics_bg.jpg" alt="TCE Academic Building" />
+    </div>
+    <div class="fixed inset-0 texture-overlay z-0"></div>
+
+    <!-- TopNavBar -->
+    <nav id="navbar"
+        class="fixed top-0 w-full z-50 bg-white/85 dark:bg-[#000511]/85 backdrop-blur-xl shadow-[0_24px_40px_-4px_rgba(0,0,0,0.05)] transition-all duration-300">
+        <div class="container mx-auto px-6 md:px-12 py-4 md:py-6 transition-all duration-300" id="nav-container">
+            <div class="flex justify-between items-center w-full">
+                <!-- Logo -->
+                <a href="index.html"
+                    class="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform origin-left">
+                    <img src="logo.png" alt="TCE Logo" class="h-12 md:h-16 w-auto">
+                    <span
+                        class="font-serif font-bold text-lg md:text-xl tracking-tight text-[#001e40] dark:text-white leading-none uppercase">
+                        Tamilnadu College <br class="hidden sm:block">of Engineering
+                    </span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex space-x-8">
+                    <a href="admissions.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Admissions</a>
+                    <a href="academics.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Academics</a>
+                    <a href="research.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Research</a>
+                    <a href="campus.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Campus</a>
+                    <a href="alumni.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Alumni</a>
+                </div>
+
+                <!-- Desktop End Actions -->
+                <div class="hidden lg:flex items-center gap-6">
+                    <button id="search-open-btn" class="text-[#001e40] hover:text-[#735c00] transition-transform hover:scale-110" aria-label="Open Search">
+                        <span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 0;">search</span>
+                    </button>
+                    <button
+                        class="apply-btn bg-[#001e40] text-white px-6 py-2 text-sm uppercase tracking-wider font-bold transition-all shadow-sm">
+                        <span>Apply Now</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden text-[#001e40] dark:text-white p-2">
+                    <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="lg:hidden mt-4 bg-white/5 dark:bg-black/5 rounded-lg">
+                <div class="flex flex-col space-y-4 py-4 px-2">
+                    <a href="admissions.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Admissions</a>
+                    <a href="academics.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Academics</a>
+                    <a href="research.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Research</a>
+                    <a href="campus.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Campus</a>
+                    <a href="alumni.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Alumni</a>
+                    <div class="pt-4 flex items-center justify-between">
+                        <button class="text-[#001e40] dark:text-white p-2">
+                            <span class="material-symbols-outlined">search</span>
+                        </button>
+                        <button
+                            class="bg-[#001e40] text-white px-6 py-3 rounded-sm text-sm uppercase tracking-wider font-bold flex-1 ml-4 shadow-md">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-[120px] md:pt-32">
+
+        <!-- Hero Section -->
+        <section
+            class="relative min-h-[50vh] flex items-center justify-center pt-24 overflow-hidden rounded-b-[3rem] md:rounded-b-[4rem]">
+            <div class="absolute inset-0 z-0">
+                <img src="apply_bg.jpg" alt="TCE Campus — Students walking to class" class="w-full h-full object-cover opacity-70" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-surface/10"></div>
+            </div>
+            <div class="relative z-10 text-center px-6 reveal">
+                <h1 class="font-headline text-5xl md:text-6xl text-primary-container mb-4">Academic Programs</h1>
+            </div>
+        </section>
+
+        <!-- ── Academic Resources Quick-Links ── -->
+        <section class="bg-primary-container py-10 px-6 lg:px-24">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="#" class="group flex flex-col items-center gap-3 bg-white/5 hover:bg-secondary/20 border border-white/10 hover:border-secondary/40 p-5 text-center transition-all duration-300 reveal">
+                        <span class="material-symbols-outlined text-3xl text-secondary-fixed group-hover:scale-110 transition-transform">calendar_month</span>
+                        <span class="font-body text-xs font-bold uppercase tracking-widest text-white/80 group-hover:text-secondary-fixed transition-colors">Academic Calendar</span>
+                    </a>
+                    <a href="#" class="group flex flex-col items-center gap-3 bg-white/5 hover:bg-secondary/20 border border-white/10 hover:border-secondary/40 p-5 text-center transition-all duration-300 reveal reveal-delay-100">
+                        <span class="material-symbols-outlined text-3xl text-secondary-fixed group-hover:scale-110 transition-transform">groups</span>
+                        <span class="font-body text-xs font-bold uppercase tracking-widest text-white/80 group-hover:text-secondary-fixed transition-colors">Alumni Cell</span>
+                    </a>
+                    <a href="#" class="group flex flex-col items-center gap-3 bg-white/5 hover:bg-secondary/20 border border-white/10 hover:border-secondary/40 p-5 text-center transition-all duration-300 reveal reveal-delay-200">
+                        <span class="material-symbols-outlined text-3xl text-secondary-fixed group-hover:scale-110 transition-transform">verified_user</span>
+                        <span class="font-body text-xs font-bold uppercase tracking-widest text-white/80 group-hover:text-secondary-fixed transition-colors">Internal Quality Assurance Cell</span>
+                    </a>
+                    <a href="#" class="group flex flex-col items-center gap-3 bg-white/5 hover:bg-secondary/20 border border-white/10 hover:border-secondary/40 p-5 text-center transition-all duration-300 reveal reveal-delay-300">
+                        <span class="material-symbols-outlined text-3xl text-secondary-fixed group-hover:scale-110 transition-transform">badge</span>
+                        <span class="font-body text-xs font-bold uppercase tracking-widest text-white/80 group-hover:text-secondary-fixed transition-colors">Staff List</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Programmes Listing ── -->
+        <section class="py-20 px-6 lg:px-24 max-w-6xl mx-auto">
+
+            <!-- Undergraduate -->
+            <div class="mb-16 reveal">
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="w-10 h-px bg-secondary"></span>
+                    <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Undergraduate</span>
+                </div>
+                <h2 class="font-headline text-3xl md:text-4xl text-primary-container mb-8 tracking-tight">B.E. / B.Tech Programmes</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- UG Cards -->
+                    <div data-dept="ai-ds" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">psychology</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Artificial Intelligence & Data Science</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="auto" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal reveal-delay-100">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">directions_car</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Automobile Engineering</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="civil" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal reveal-delay-200">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">architecture</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Civil Engineering</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="cse" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">computer</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Computer Science & Engineering</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 120 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="ece" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal reveal-delay-100">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">settings_input_antenna</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Electronics & Communications Engineering</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="eee" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal reveal-delay-200">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">bolt</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Electrical & Electronics Engineering</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="it" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">router</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Information Technology</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="ice" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal reveal-delay-100">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">candlestick_chart</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Instrumentation & Control Engineering</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="mech" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal reveal-delay-200">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">precision_manufacturing</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Mechanical Engineering</h3>
+                            <p class="text-xs text-on-surface-variant font-body">4 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="sh" class="dept-card group flex items-start gap-4 p-5 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-md transition-all duration-300 sm:col-span-2 lg:col-span-1 reveal">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">science</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-primary-container mb-1">Science & Humanities</h3>
+                            <p class="text-xs text-on-surface-variant font-body">Foundation Department</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Postgraduate -->
+            <div class="mb-16 reveal">
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="w-10 h-px bg-secondary"></span>
+                    <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Postgraduate</span>
+                </div>
+                <h2 class="font-headline text-3xl md:text-4xl text-primary-container mb-8 tracking-tight">M.E. / MBA Programmes</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div data-dept="me-cse" class="dept-card group flex items-start gap-4 p-5 bg-[#001e40] border border-secondary/20 hover:border-secondary/60 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal">
+                        <span class="material-symbols-outlined text-2xl text-secondary-fixed mt-0.5 shrink-0">computer</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-white mb-1">ME – Computer Science & Engineering</h3>
+                            <p class="text-xs text-white/60 font-body">2 Years · 18 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-white/40 group-hover:text-secondary-fixed transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="me-se" class="dept-card group flex items-start gap-4 p-5 bg-[#001e40] border border-secondary/20 hover:border-secondary/60 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal reveal-delay-100">
+                        <span class="material-symbols-outlined text-2xl text-secondary-fixed mt-0.5 shrink-0">architecture</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-white mb-1">ME – Structural Engineering</h3>
+                            <p class="text-xs text-white/60 font-body">2 Years · 18 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-white/40 group-hover:text-secondary-fixed transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                    <div data-dept="mba" class="dept-card group flex items-start gap-4 p-5 bg-[#001e40] border border-secondary/20 hover:border-secondary/60 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal reveal-delay-200">
+                        <span class="material-symbols-outlined text-2xl text-secondary-fixed mt-0.5 shrink-0">business_center</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-base text-white mb-1">Master of Business Administration</h3>
+                            <p class="text-xs text-white/60 font-body">2 Years · 60 Seats</p>
+                        </div>
+                        <span class="material-symbols-outlined text-white/40 group-hover:text-secondary-fixed transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PhD -->
+            <div class="reveal">
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="w-10 h-px bg-secondary"></span>
+                    <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Ph.D</span>
+                </div>
+                <h2 class="font-headline text-3xl md:text-4xl text-primary-container mb-8 tracking-tight">Doctoral Programme</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div data-dept="phd-cse" class="dept-card group flex items-start gap-4 p-6 bg-surface-container border-l-4 border-secondary hover:shadow-lg transition-all duration-300 reveal">
+                        <span class="material-symbols-outlined text-2xl text-secondary mt-0.5 shrink-0">school</span>
+                        <div class="flex-1">
+                            <h3 class="font-headline text-lg text-primary-container mb-1">Computer Science & Engineering</h3>
+                            <p class="text-sm text-on-surface-variant font-body">Full-time & Part-time · Research-based</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors shrink-0 self-center">arrow_forward</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer
+            class="bg-[#000511] w-full border-t border-[#735c00]/20 relative z-10 py-16 md:py-24 text-center md:text-left">
+            <div
+                class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 px-6 md:px-20 w-full max-w-[1920px] mx-auto reveal">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-4 mb-4 md:mb-6">
+                        <img src="logo.png" alt="TCE Logo" class="h-12 md:h-16 w-auto">
+                        <span
+                            class="font-serif font-bold text-lg md:text-2xl tracking-widest text-white leading-tight uppercase">
+                            TCE Coimbatore
+                        </span>
+                    </div>
+                    <p class="font-serif text-xs md:text-sm leading-relaxed text-slate-400 max-w-sm mx-auto md:mx-0">
+                        © 2024 Tamil Nadu College of Engineering. <br>An Architectural Legacy.
+                    </p>
+                </div>
+
+                <div class="flex flex-col space-y-3">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1 md:mb-2 text-secondary-fixed">
+                        Legal</h4>
+                    <a href="#"
+                        class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Privacy
+                        Policy</a>
+                    <a href="#"
+                        class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Accessibility</a>
+                    <a href="#"
+                        class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Mandatory
+                        Disclosure</a>
+                </div>
+
+                <div class="flex flex-col space-y-3">
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1 md:mb-2 text-secondary-fixed">
+                        Connect</h4>
+                    <a href="#"
+                        class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Contact
+                        Registry</a>
+                    <div class="flex gap-4 pt-2 justify-center md:justify-start">
+                        <a href="#"
+                            class="text-slate-400 hover:text-secondary-fixed hover:-translate-y-1 transition-all duration-300 bg-white/5 p-2 rounded-sm"><span
+                                class="material-symbols-outlined block">public</span></a>
+                        <a href="#"
+                            class="text-slate-400 hover:text-secondary-fixed hover:-translate-y-1 transition-all duration-300 bg-white/5 p-2 rounded-sm"><span
+                                class="material-symbols-outlined block">mail</span></a>
+                        <a href="#"
+                            class="text-slate-400 hover:text-secondary-fixed hover:-translate-y-1 transition-all duration-300 bg-white/5 p-2 rounded-sm"><span
+                                class="material-symbols-outlined block">location_on</span></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scripts for Interactivity -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+
+                // 1. Mobile Menu Toggle
+                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isOpen = mobileMenu.classList.contains('open');
+                    if (isOpen) {
+                        mobileMenu.classList.remove('open');
+                        menuIcon.textContent = 'menu';
+                    } else {
+                        mobileMenu.classList.add('open');
+                        menuIcon.textContent = 'close';
+                    }
+                });
+
+                // Close mobile menu on link click
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('open');
+                        menuIcon.textContent = 'menu';
+                    });
+                });
+
+                // 2. Navbar Scroll Effect
+                const navbar = document.getElementById('navbar');
+                const navContainer = document.getElementById('nav-container');
+
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('bg-white/95', 'dark:bg-[#000511]/95');
+                        navContainer.classList.add('py-2', 'md:py-3');
+                        navContainer.classList.remove('py-4', 'md:py-6');
+                    } else {
+                        navbar.classList.remove('bg-white/95', 'dark:bg-[#000511]/95');
+                        navContainer.classList.add('py-4', 'md:py-6');
+                        navContainer.classList.remove('py-2', 'md:py-3');
+                    }
+                });
+
+                // 3. Scroll Reveal Animation Setup using Intersection Observer
+                const revealElements = document.querySelectorAll('.reveal');
+
+                const revealOptions = {
+                    threshold: 0.15,
+                    rootMargin: "0px 0px -50px 0px"
+                };
+
+                const revealOnScroll = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            // Optional: stop observing once revealed
+                            // observer.unobserve(entry.target); 
+                        }
+                    });
+                }, revealOptions);
+
+                revealElements.forEach(el => {
+                    revealOnScroll.observe(el);
+                });
+
+                // 4. Number Counter Animation for Stats
+                const counters = document.querySelectorAll('.counter');
+                let hasCounted = false;
+
+                const counterObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !hasCounted) {
+                            hasCounted = true; // count only once
+                            counters.forEach(counter => {
+                                const target = +counter.getAttribute('data-target');
+                                const duration = 2000; // ms
+                                const increment = target / (duration / 16); // 60fps
+
+                                let current = 0;
+                                const updateCounter = () => {
+                                    current += increment;
+                                    if (current < target) {
+                                        counter.innerText = Math.ceil(current);
+                                        requestAnimationFrame(updateCounter);
+                                    } else {
+                                        counter.innerText = target;
+                                    }
+                                };
+                                updateCounter();
+                            });
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                const statsSection = document.getElementById('stats');
+                if (statsSection) {
+                    counterObserver.observe(statsSection);
+                }
+
+                // ── Department Drawer ──
+                const deptData = {
+                    'ai-ds':    { name:'Artificial Intelligence & Data Science', icon:'psychology', level:'Undergraduate · 4 Years · 60 Seats', about:'The Department of Artificial Intelligence and Data Science trains students in cutting-edge ML, deep learning, NLP, and big data analytics. It is equipped with GPU-enabled computing labs and active industry tie-ups.', vision:'<strong>Vision:</strong> To be a centre of excellence in AI and Data Science education.<br><strong>Mission:</strong> To provide quality education integrating AI with real-world applications and ethical responsibilities.', po:['Apply knowledge of AI & Data Science to solve complex engineering problems.','Design intelligent systems using appropriate ML techniques.','Conduct research using modern AI tools and frameworks.','Communicate effectively in multidisciplinary teams.','Understand ethical and societal responsibilities.'], co:['Understand fundamentals of AI, ML, and deep learning.','Implement data preprocessing and model evaluation.','Build and deploy neural networks for image, text, and speech tasks.','Work with big data platforms like Hadoop and Spark.','Apply NLP techniques for intelligent applications.'], peo:['Graduates will apply AI knowledge in professional roles.','Graduates will demonstrate research capabilities.','Graduates will uphold ethical standards in AI systems.'], pso:['Ability to design AI applications for healthcare, finance, and industry.','Proficiency in Python, TensorFlow, PyTorch, and cloud AI services.'], achievements:['NPTEL Elite certificate holders – 40+ students (2023-24).','Best Paper Award at IEEE Conference on AI, 2023.','Placed at TCS, Infosys, Zoho, and Google.','Smart India Hackathon finalists 2023.'], labs:['Machine Learning Lab – 60 GPU-enabled systems.','Deep Learning Lab – NVIDIA workstations.','Data Analytics Lab – Tableau, Power BI, R Studio.','IoT & Edge AI Lab.'], library:'500+ titles on AI, ML, Data Science, and Statistics. IEEE Xplore, Springer, and Elsevier digital access.', association:'"IntelliMinds" AI & DS Association – hackathons, tech talks, workshops, and industry visits every semester.', vac:['Python for Data Science (30 hrs).','Machine Learning with Scikit-learn (20 hrs).','AWS Cloud Foundations.','Data Visualisation with Tableau.'] },
+                    'auto':     { name:'Automobile Engineering', icon:'directions_car', level:'Undergraduate · 4 Years · 60 Seats', about:'The Department of Automobile Engineering imparts education in vehicle design, manufacturing, powertrain systems, and automotive electronics with hands-on workshops and industry collaborations.', vision:'<strong>Vision:</strong> To produce skilled automobile engineers for sustainable mobility.<br><strong>Mission:</strong> To provide comprehensive education in vehicle engineering and innovation.', po:['Apply engineering fundamentals to design automobile systems.','Identify and solve automotive engineering problems.','Design experiments for vehicle performance analysis.','Communicate technical concepts effectively.','Practice professional ethics in engineering.'], co:['Understand vehicle dynamics, suspension, steering, and braking.','Analyse engine performance and emissions control.','Study EV and hybrid vehicle technologies.','Apply CAD/CAM tools for vehicle design.','Execute practical tests in automobile workshop.'], peo:['Graduates will work in automotive design and manufacturing.','Graduates will innovate in EV and sustainable transportation.','Graduates will demonstrate ethical engineering practice.'], pso:['Ability to design and test automotive systems using industry-standard tools.','Competence in electric and hybrid vehicle technologies.'], achievements:['National go-kart competition winners 2023.','MoU with TVS Motor Company for internships.','3 patents filed in EV battery management.'], labs:['Engine Testing Lab.','Vehicle Dynamics Lab.','CAD/CAM Lab.','Electric Vehicle Lab.','Automobile Workshop.'], library:'400+ books on automotive engineering, vehicle design, and transportation systems.', association:'"AutoSpark" Association – Moto Fest, guest lectures, and plant visits.', vac:['Electric Vehicle Technology (25 hrs).','AutoCAD for Automotive Design (20 hrs).','Engine Overhaul Certification.','CATIA V5 for Vehicle Bodies.'] },
+                    'civil':    { name:'Civil Engineering', icon:'architecture', level:'Undergraduate · 4 Years · 60 Seats', about:'Focuses on design, construction, and maintenance of infrastructure including buildings, roads, bridges, dams, and water systems. Well-equipped labs and strong industry interface.', vision:'<strong>Vision:</strong> Leading CE department producing competent, ethical, and innovative engineers.<br><strong>Mission:</strong> Quality education with emphasis on sustainable infrastructure development.', po:['Apply mathematics and civil engineering principles to solve structural problems.','Design structures meeting standard specifications.','Conduct experiments and analyse infrastructure data.','Understand engineering impact on society and environment.','Pursue lifelong learning in civil engineering.'], co:['Analyse forces and moments in structural systems.','Design reinforced concrete and steel structures.','Apply fluid mechanics to hydraulic systems.','Plan and execute surveying operations.','Understand environmental engineering applications.'], peo:['Graduates will design and manage civil infrastructure projects.','Graduates will contribute to sustainable construction.','Graduates will demonstrate leadership in construction.'], pso:['Proficiency in STAAD.Pro and AutoCAD.','Competence in highway and environmental engineering.'], achievements:['Best Infrastructure Project – Anna University Zonal 2023.','IIT Bombay Techfest Civil Event participants.','MoU with L&T Construction.'], labs:['Concrete & Materials Testing Lab.','Geotechnical Engineering Lab.','Fluid Mechanics Lab.','Surveying Field Practice.','Environmental Engineering Lab.'], library:'600+ references in structural engineering, geotechniques, and environmental science.', association:'"CIVITAS" – surveying camps, concrete design competitions, and industry visits.', vac:['AutoCAD for Civil Engineers (20 hrs).','STAAD.Pro Structural Design (25 hrs).','GIS & Remote Sensing.','Project Management Essentials.'] },
+                    'cse':      { name:'Computer Science & Engineering', icon:'computer', level:'Undergraduate · 4 Years · 120 Seats', about:'The flagship department covering algorithms, data structures, operating systems, databases, networking, cloud computing, and cybersecurity. The largest and most sought-after department at TCE.', vision:'<strong>Vision:</strong> Globally recognised centre of excellence in computing.<br><strong>Mission:</strong> Deliver quality education enabling students to innovate, research, and lead in computing.', po:['Apply computing knowledge to develop efficient software systems.','Design algorithms and data structures for problem solving.','Use modern software tools and frameworks effectively.','Collaborate in teams to deliver quality software.','Demonstrate ethical computing behaviour.'], co:['Implement algorithms and analyse complexity.','Design and manage relational and NoSQL databases.','Develop web and mobile applications.','Understand OS, networking, and security principles.','Apply software engineering for large-scale systems.'], peo:['Graduates will excel in software development and research.','Graduates will pursue entrepreneurship and innovation.','Graduates will demonstrate ethical responsibility.'], pso:['Proficiency in full-stack web development and cloud deployment.','Ability to design secure, scalable, distributed systems.'], achievements:['98% placement – avg. ₹5.8 LPA.','Placed at Google, Microsoft, Amazon, Zoho.','NPTEL 100% rate – 50+ Gold Medalists 2023.','Smart India Hackathon finalists 2022 & 2023.'], labs:['Programming Lab – 120 high-performance systems.','Networking & Security Lab.','Cloud & DevOps Lab.','Software Engineering Lab.','Cybersecurity Research Lab.'], library:'1000+ titles. ACM Digital Library, IEEE Xplore, and Springer access.', association:'"CSEA" – code sprints, hackathons, tech talks, and annual symposium "Technova".', vac:['Full Stack Web Development (40 hrs).','Cloud Computing with AWS (30 hrs).','Python for Competitive Programming.','UI/UX Design Fundamentals.'] },
+                    'ece':      { name:'Electronics & Communications Engineering', icon:'settings_input_antenna', level:'Undergraduate · 4 Years · 60 Seats', about:'Trains students in electronic circuits, signal processing, VLSI design, embedded systems, and wireless communications. State-of-the-art labs and strong placement records.', vision:'<strong>Vision:</strong> Produce innovative ECE engineers meeting global standards.<br><strong>Mission:</strong> Quality education bridging academia and industry.', po:['Apply electronics fundamentals to design communication systems.','Design circuits and embedded systems.','Conduct experiments and interpret circuit data.','Communicate technical ideas effectively.','Uphold ethics in electronic engineering.'], co:['Design and analyse analog and digital circuits.','Understand modulation and wireless protocols.','Implement VLSI designs using HDL.','Develop embedded systems with microcontrollers.','Apply DSP algorithms to real-time applications.'], peo:['Graduates will work in telecom, VLSI, and embedded systems.','Graduates will innovate in IoT and wireless.','Graduates will lead teams with ethical practice.'], pso:['Ability to design electronic communication systems.','Proficiency in VLSI tools and embedded platforms.'], achievements:['BSNL Telecom Innovation Award 2023.','MoU with Qualcomm for VLSI training.','IEEE Sensors Journal publication.'], labs:['Electronic Circuits Lab.','VLSI & FPGA Lab.','Embedded Systems Lab.','Wireless Communication Lab.','DSP & MATLAB Lab.'], library:'500+ books and journals in electronics, communications, and signal processing.', association:'"SPARKS" – circuit wizard contests, PCB design, and industrial visits.', vac:['PCB Design with KiCad (20 hrs).','IoT with Arduino & Raspberry Pi (25 hrs).','VLSI Design using Cadence.','5G & Wireless Communication Fundamentals.'] },
+                    'eee':      { name:'Electrical & Electronics Engineering', icon:'bolt', level:'Undergraduate · 4 Years · 60 Seats', about:'Covers power systems, electrical machines, control systems, and power electronics. Students develop skills in conventional and renewable energy systems.', vision:'<strong>Vision:</strong> Centre of excellence in electrical engineering for sustainable energy.<br><strong>Mission:</strong> Comprehensive education on green energy and smart grid technologies.', po:['Apply electrical principles to power and control systems.','Design electrical systems for industrial and domestic use.','Analyse power conversion equipment.','Practice safety and environmental care.','Continue learning in advanced electrical technologies.'], co:['Analyse AC/DC circuits and electrical machines.','Design and test power electronic converters.','Apply control theory to feedback systems.','Understand power system protection.','Implement renewable energy systems.'], peo:['Graduates will work in power utilities and renewable energy.','Graduates will contribute to smart grid innovation.','Graduates will demonstrate responsible practice.'], pso:['Competence in power systems analysis via MATLAB/Simulink.','Ability to design and commission electrical installations.'], achievements:['MoU with TNEB for student internships.','Best EEE Project – Anna University 2023.','Placed at BHEL, ABB, Schneider Electric.'], labs:['Electrical Machines Lab.','Power Electronics Lab.','Control Systems Lab.','Power Systems Simulation Lab.','Renewable Energy Lab.'], library:'450+ books in power systems, machines, and energy engineering.', association:'"WATTS" – energy audit competitions, power plant visits, and seminars.', vac:['MATLAB for Electrical Engineers (25 hrs).','PLC & SCADA for Industrial Automation (20 hrs).','Solar Power System Design.','Energy Auditing Basics.'] },
+                    'it':       { name:'Information Technology', icon:'router', level:'Undergraduate · 4 Years · 60 Seats', about:'Prepares students for software development, networking, cloud computing, and information systems management. Integrates current industry practices and emerging technologies.', vision:'<strong>Vision:</strong> Premier IT department delivering innovative education.<br><strong>Mission:</strong> Train technology leaders with strong IT fundamentals and professional values.', po:['Apply IT knowledge to design and manage information systems.','Develop software using agile and DevOps.','Understand network infrastructure and cloud platforms.','Work effectively in cross-functional teams.','Demonstrate ethical IT behaviour.'], co:['Develop web applications with HTML, CSS, JS.','Design RESTful APIs and microservices.','Manage Linux systems and cloud platforms.','Configure and troubleshoot network systems.','Implement database design and optimisation.'], peo:['Graduates will succeed in software engineering and IT management.','Graduates will innovate in cloud and enterprise IT.','Graduates will practise ethical IT stewardship.'], pso:['Proficiency in cloud platforms (AWS, Azure) and DevOps tools.','Ability to build and secure enterprise web applications.'], achievements:['97% placement 2023-24 – Cognizant, Wipro, HCL.','Inter-college Web Design Championship winners.','Best IT Project Award – Coimbatore District.'], labs:['Web Technology Lab.','Cloud Computing Lab.','Networking Lab.','Database Management Lab.','Cybersecurity Fundamentals Lab.'], library:"480+ IT books and O'Reilly Learning platform access.", association:'"iCODE" – code marathons, cloud hackathons, and annual symposium "Infronix".', vac:['DevOps with Docker & Kubernetes (30 hrs).','React.js Development (25 hrs).','Ethical Hacking & Cybersecurity.','Microsoft Azure Fundamentals.'] },
+                    'ice':      { name:'Instrumentation & Control Engineering', icon:'candlestick_chart', level:'Undergraduate · 4 Years · 60 Seats', about:'Focuses on measurement, monitoring, and control of industrial processes. Students learn sensor technologies, PLC programming, process control, and automation for Industry 4.0.', vision:'<strong>Vision:</strong> Centre of excellence in instrumentation and automation.<br><strong>Mission:</strong> Quality education in measurement science, control engineering, and industrial automation.', po:['Apply instrumentation principles to engineer solutions.','Design control systems for industrial processes.','Calibrate and maintain measurement instruments.','Analyse process parameters and implement closed-loop control.','Practise safe and ethical engineering.'], co:['Understand transducers, sensors, and signal conditioning.','Design PID and advanced controllers.','Implement PLC-based automation systems.','Use SCADA for process monitoring.','Analyse control system stability.'], peo:['Graduates will work in process control and automation.','Graduates will innovate in smart manufacturing and IoT.','Graduates will demonstrate professional ethics.'], pso:['Ability to install, calibrate, and maintain industrial instruments.','Proficiency in PLC, DCS, and SCADA programming.'], achievements:['Placed at BARC, ISRO, BHEL, and ABB.','Smart sensors research in Elsevier journal.','MoU with Honeywell for industrial training.'], labs:['Process Control Lab.','PLC & SCADA Lab.','Sensors & Transducers Lab.','Digital Signal Processing Lab.','LabVIEW Virtual Instrumentation Lab.'], library:'420+ books in control systems, process engineering, and automation.', association:'"CONTECH" – automation challenges, sensor workshops, and plant visits.', vac:['LabVIEW for Instrumentation (20 hrs).','Industrial IoT & Smart Sensors (25 hrs).','PLC Programming with Siemens S7.','Drone Technology & Control Systems.'] },
+                    'mech':     { name:'Mechanical Engineering', icon:'precision_manufacturing', level:'Undergraduate · 4 Years · 60 Seats', about:'Provides a broad foundation in thermodynamics, fluid mechanics, machine design, manufacturing, and robotics. Strong industry interface and well-equipped workshops.', vision:'<strong>Vision:</strong> Produce world-class mechanical engineers for sustainable development.<br><strong>Mission:</strong> Quality education integrating design, manufacturing, and energy technologies.', po:['Apply mechanical principles to design machines and systems.','Analyse thermal and fluid systems for energy efficiency.','Design and manufacture components using modern tools.','Manage projects with cost and quality awareness.','Demonstrate ethical engineering practice.'], co:['Analyse stresses and strains in machine components.','Design shafts, gears, bearings, and power transmission systems.','Apply thermodynamic cycles to engines and refrigeration.','Use manufacturing processes: casting, welding, machining.','Operate CNC machines and understand Industry 4.0.'], peo:['Graduates will succeed in manufacturing and automotive industries.','Graduates will innovate in product design.','Graduates will demonstrate leadership and ethical practice.'], pso:['Proficiency in CAD/CAM tools – SolidWorks, AutoCAD, ANSYS.','Competence in conventional and advanced manufacturing.'], achievements:['National Robowar championship winners 2023.','MoU with TATA Motors and Ashok Leyland.','International Journal of Manufacturing Technology publication.'], labs:['Manufacturing Technology Workshop.','Fluid Mechanics & Hydraulics Lab.','Thermodynamics & Heat Transfer Lab.','CAD/CAM Lab.','Metrology & Quality Lab.'], library:'700+ books in mechanical design, manufacturing, and energy systems.', association:'"MECHANO" – robo-races, CAD contests, and annual industrial visits.', vac:['SolidWorks for Mechanical Design (25 hrs).','ANSYS FEA Simulation (20 hrs).','Lean Manufacturing & Six Sigma.','Robotics & Automation Fundamentals.'] },
+                    'sh':       { name:'Science & Humanities', icon:'science', level:'Foundation Department', about:'Forms the academic backbone of all engineering programmes. Offers foundational courses in Mathematics, Physics, Chemistry, and Communication Skills to all first-year students.', vision:'<strong>Vision:</strong> Build a strong scientific and humanistic foundation for all engineering disciplines.<br><strong>Mission:</strong> Impart strong fundamentals in mathematics, science, and communication.', po:['Apply mathematical and scientific principles to engineering.','Communicate effectively in English.','Demonstrate analytical thinking and problem solving.','Understand ethical values and social responsibilities.'], co:['Solve differential equations, matrices, and transforms.','Understand quantum mechanics, thermodynamics, and optics.','Apply electrochemical and polymer chemistry concepts.','Write technical reports and deliver presentations.'], peo:['All graduates will have strong quantitative skills.','Graduates will communicate effectively in professional settings.','Graduates will demonstrate ethical awareness.'], pso:['Mathematical proficiency supporting all engineering computations.','Strong English communication skills for global employability.'], achievements:['100% pass record in Mathematics – 3 consecutive years.','Best Teaching Department Award 2023.','Communication workshop conducted for 600+ students.'], labs:['Language Lab – 60 systems with ELSA Speak.','Physics Lab.','Chemistry Lab.'], library:'600+ books in mathematics, physics, chemistry, and English literature.', association:'"SPECTRUM" – science quiz, English debating club, and cultural events.', vac:['Spoken English & Communication Skills (20 hrs).','Technical Writing for Engineers.','Aptitude Training for Placements.','Engineering Mathematics Bootcamp.'] },
+                    'me-cse':   { name:'ME – Computer Science & Engineering', icon:'computer', level:'Postgraduate · 2 Years · 18 Seats', about:'A research-intensive PG programme covering advanced algorithms, distributed systems, ML, and software engineering. Prepares graduates for R&D and leadership roles.', vision:'<strong>Vision:</strong> Produce research leaders in computing.<br><strong>Mission:</strong> Deliver advanced computing education and develop innovative solutions.', po:['Conduct independent research in advanced computing.','Publish at national and international conferences.','Apply advanced algorithms and system design principles.','Demonstrate scholarly integrity.'], co:['Analyse advanced algorithms and computational complexity.','Design distributed and parallel computing systems.','Implement machine learning at advanced levels.','Write and defend a research thesis.'], peo:['Graduates will lead R&D teams in software and computing.','Graduates will contribute original research to the field.'], pso:['Proficiency in advanced system design.','Competence in experimental evaluation and academic publication.'], achievements:['5 PhD scholars enrolled under ME-CSE faculty.','Publications in IEEE Transactions and Springer LNCS.'], labs:['High-Performance Computing Lab.','AI Research Lab.','Cloud & Distributed Systems Lab.'], library:'Full ACM Digital Library, IEEE Xplore, and Springer access.', association:'PG Research Colloquium – quarterly seminars and journal clubs.', vac:['Research Methodology & Academic Writing.','Deep Learning Specialisation.','System Design for Scalability.'] },
+                    'me-se':    { name:'ME – Structural Engineering', icon:'architecture', level:'Postgraduate · 2 Years · 18 Seats', about:'Advanced knowledge in structural analysis, high-rise buildings, bridges, earthquake-resistant structures, and finite element methods.', vision:'<strong>Vision:</strong> Expert structural engineers for industry and research.<br><strong>Mission:</strong> Advanced structural education with practical applications.', po:['Apply advanced structural analysis to complex systems.','Design earthquake and wind-resistant structures.','Use FEM software for simulations.','Conduct research and publish findings.'], co:['Analyse plates, shells, and space frames.','Design pre-stressed concrete and composite structures.','Perform non-linear analysis using ANSYS and STAAD.Pro.','Write a research thesis.'], peo:['Graduates will serve in infrastructure and consulting firms.','Graduates will advance structural engineering research.'], pso:['Proficiency in ANSYS and SAP2000.','Competence in seismic and wind engineering.'], achievements:['Seismic performance research in Elsevier journal.','Projects completed with L&T Construction.'], labs:['Advanced Structures Lab.','FEM & Simulation Lab.'], library:'300+ books in advanced structural and earthquake engineering.', association:'PG Structural Engineering Forum – seminars and site visits.', vac:['Seismic Design of Structures.','SAP2000 Advanced Analysis.','BIM with Revit Structure.'] },
+                    'mba':      { name:'Master of Business Administration', icon:'business_center', level:'Postgraduate · 2 Years · 60 Seats', about:'Cultivates strategic business leaders with management principles, analytical thinking, entrepreneurial mindset, and global business acumen. Blends theory with industry practice through live projects and internships.', vision:'<strong>Vision:</strong> Ethical, innovative, and globally competitive business leaders.<br><strong>Mission:</strong> Industry-relevant management education through experiential learning and research.', po:['Apply management principles to strategic business decisions.','Analyse business environments using quantitative tools.','Lead teams in global business contexts.','Demonstrate ethical and environmental responsibility.','Communicate business ideas clearly.'], co:['Understand organisational behaviour and HRM.','Apply financial analysis and investment theories.','Develop marketing and digital marketing strategies.','Manage operations and supply chains.','Evaluate business development strategies.'], peo:['Graduates will succeed in management, consulting, and entrepreneurship.','Graduates will demonstrate socially responsible leadership.'], pso:['Competence in financial modelling, business analytics, and ERP.','Ability to lead cross-functional teams.'], achievements:['MoU with CII for industry mentorship.','100% placement 2023 – avg. ₹6.2 LPA.','Inter B-School Case Study Competition winners 2023.'], labs:['Business Analytics Lab – SPSS, R, Tableau.','ERP Lab – SAP Business One.','Boardroom Simulation Room.'], library:'500+ management titles, Harvard Business Review, and EBSCO Business.', association:'"CRESCENDO" MBA Association – B-plan competitions, mock stock market, and CEO talks.', vac:['Financial Modelling with Excel (20 hrs).','Digital Marketing Certification (25 hrs).','Entrepreneurship & Startup Management.','Business Analytics with Tableau.'] },
+                    'phd-cse':  { name:'Ph.D – Computer Science & Engineering', icon:'school', level:'Doctoral · Full-time & Part-time · Research-based', about:'Full-time and part-time research under experienced faculty. Areas: AI, ML, distributed computing, cybersecurity, and bioinformatics – affiliated to Anna University, Chennai.', vision:'<strong>Vision:</strong> Cutting-edge research creating global impact.<br><strong>Mission:</strong> Vibrant research ecosystem producing high-quality doctoral scholars.', po:['Contribute original knowledge to CS&E.','Publish in top-tier international journals.','Demonstrate advanced expertise in computing.','Mentor junior researchers and students.'], co:['Master domain knowledge in the research area.','Formulate a significant research problem.','Collect, analyse, and interpret experimental results.','Write and defend a doctoral dissertation.'], peo:['Graduates will lead research groups in academia and industry.','Graduates will contribute patents and publications.'], pso:['Proficiency in scientific writing and research design.','Competence in advanced computing methodologies.'], achievements:['12 PhD scholars enrolled as of 2024.','8 PhDs awarded since inception.','Research grants from DST-SERB and AICTE.','20+ SCI-indexed journal publications.'], labs:['Research Computing Cluster.','AI & Data Science Research Lab.','Cybersecurity Research Centre.'], library:'Full IEEE Xplore, ACM DL, Springer, and Elsevier access.', association:'Research Scholars Forum – weekly seminars, paper presentations, and external speaker series.', vac:['Research Methodology for PhD Scholars.','LaTeX & Academic Writing.','Grant Writing & Research Funding.'] }
+                };
+
+                const drawerSections = [
+                    { key:'about',       label:'About',                              icon:'info' },
+                    { key:'vision',      label:'Vision & Mission',                   icon:'visibility' },
+                    { key:'po',          label:'Programme Outcomes',                 icon:'emoji_events' },
+                    { key:'co',          label:'Course Outcomes',                    icon:'checklist' },
+                    { key:'peo',         label:'Programme Educational Objectives',   icon:'flag' },
+                    { key:'pso',         label:'Programme Specific Outcomes',        icon:'star' },
+                    { key:'achievements',label:'Achievements',                       icon:'workspace_premium' },
+                    { key:'labs',        label:'Lab Facilities',                     icon:'biotech' },
+                    { key:'library',     label:'Department Library',                 icon:'menu_book' },
+                    { key:'association', label:'Association',                        icon:'groups' },
+                    { key:'vac',         label:'Value Added Courses',                icon:'school' }
+                ];
+
+                function renderDrawer(deptKey) {
+                    const d = deptData[deptKey];
+                    if (!d) return;
+                    document.getElementById('drawer-title').textContent = d.name;
+                    document.getElementById('drawer-level').textContent = d.level;
+                    document.getElementById('drawer-icon').textContent  = d.icon;
+                    const body = document.getElementById('drawer-sections');
+                    body.innerHTML = drawerSections.map((s, idx) => {
+                        const val = d[s.key];
+                        if (!val) return '';
+                        let content = Array.isArray(val)
+                            ? `<ul class="list-none space-y-2">${val.map((item,i)=>`<li class="flex items-start gap-3"><span class="w-6 h-6 bg-[#001e40]/10 text-[#001e40] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i+1}</span><span class="text-sm text-on-surface-variant font-body">${item}</span></li>`).join('')}</ul>`
+                            : `<p class="text-sm text-on-surface-variant font-body leading-relaxed">${val}</p>`;
+                        const openCls = idx === 0 ? 'open' : '';
+                        return `<div class="accordion-item ${openCls} border-b border-outline-variant/30">
+                            <button onclick="toggleAcc(this)" class="w-full flex items-center justify-between gap-3 py-4 text-left group">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-xl text-secondary">${s.icon}</span>
+                                    <span class="font-headline text-sm md:text-base text-primary-container font-bold">${s.label}</span>
+                                </div>
+                                <span class="material-symbols-outlined accordion-icon text-on-surface-variant text-xl" style="${idx===0?'transform:rotate(180deg)':''}">expand_more</span>
+                            </button>
+                            <div class="accordion-body ${openCls} pb-4">${content}</div>
+                        </div>`;
+                    }).join('');
+                }
+
+                window.toggleAcc = function(btn) {
+                    const item = btn.closest('.accordion-item');
+                    const body = item.querySelector('.accordion-body');
+                    const icon = item.querySelector('.accordion-icon');
+                    const isOpen = item.classList.contains('open');
+                    item.classList.toggle('open', !isOpen);
+                    body.classList.toggle('open', !isOpen);
+                    icon.style.transform = isOpen ? '' : 'rotate(180deg)';
+                };
+
+                function openDrawer(key) {
+                    renderDrawer(key);
+                    document.getElementById('dept-drawer').classList.add('open');
+                    document.getElementById('drawer-backdrop').classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                    document.getElementById('dept-drawer').scrollTop = 0;
+                }
+                function closeDrawer() {
+                    document.getElementById('dept-drawer').classList.remove('open');
+                    document.getElementById('drawer-backdrop').classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+                document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+                document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+                document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+                document.querySelectorAll('.dept-card').forEach(card => {
+                    card.addEventListener('click', () => openDrawer(card.dataset.dept));
+                });
+            });
+        </script>
+
+    <!-- ── Department Detail Drawer ── -->
+    <div id="drawer-backdrop" class="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm"></div>
+    <aside id="dept-drawer" class="fixed top-0 right-0 z-[70] h-full w-full md:w-[580px] bg-surface shadow-2xl flex flex-col overflow-hidden">
+        <div class="bg-primary-container px-6 py-6 flex items-start gap-4 shrink-0">
+            <span id="drawer-icon" class="material-symbols-outlined text-4xl text-secondary-fixed mt-1">computer</span>
+            <div class="flex-1 min-w-0">
+                <p id="drawer-level" class="text-secondary-fixed text-xs font-bold uppercase tracking-widest mb-1"></p>
+                <h2 id="drawer-title" class="font-headline text-xl md:text-2xl text-white leading-tight"></h2>
+            </div>
+            <button id="drawer-close" class="text-white/60 hover:text-white transition-colors ml-2 shrink-0" aria-label="Close drawer">
+                <span class="material-symbols-outlined text-3xl">close</span>
+            </button>
+        </div>
+        <div id="drawer-sections" class="flex-1 overflow-y-auto px-6 py-2"></div>
+    </aside>
+</body>
+
+</html>

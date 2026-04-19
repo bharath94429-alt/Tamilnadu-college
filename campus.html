@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu College of Engineering (TCE)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#dbdad6",
+                        "secondary-fixed": "#ffe088",
+                        "on-error-container": "#93000a",
+                        "outline": "#74777f",
+                        "tertiary-fixed-dim": "#e5c285",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5b4312",
+                        "on-secondary-fixed-variant": "#574500",
+                        "background": "#faf9f5",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#745c00",
+                        "on-background": "#1b1c1a",
+                        "secondary-fixed-dim": "#e9c349",
+                        "error": "#ba1a1a",
+                        "secondary": "#735c00",
+                        "on-tertiary-fixed": "#271900",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#485f84",
+                        "primary-fixed": "#d5e3ff",
+                        "inverse-on-surface": "#f2f1ed",
+                        "tertiary-fixed": "#ffdea7",
+                        "outline-variant": "#c4c6cf",
+                        "inverse-primary": "#afc8f2",
+                        "on-surface-variant": "#44474e",
+                        "surface": "#faf9f5",
+                        "surface-bright": "#faf9f5",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#2a1b00",
+                        "on-primary-fixed": "#001b3b",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1b1c1a",
+                        "on-secondary-fixed": "#241a00",
+                        "primary-container": "#001e40",
+                        "surface-variant": "#e3e2df",
+                        "surface-container-low": "#f4f4f0",
+                        "on-tertiary-container": "#9f814b",
+                        "surface-container-highest": "#e3e2df",
+                        "primary-fixed-dim": "#afc8f2",
+                        "on-primary-container": "#6f87ae",
+                        "on-primary-fixed-variant": "#2f476b",
+                        "primary": "#000511",
+                        "surface-container-high": "#e9e8e4",
+                        "secondary-container": "#fed65b",
+                        "surface-container": "#efeeea",
+                        "tertiary": "#070400",
+                        "inverse-surface": "#2f312e"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "lg": "2px",
+                        "xl": "4px",
+                        "full": "4px"
+                    },
+                    fontFamily: {
+                        headline: ["Noto Serif", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .texture-overlay {
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.02"/%3E%3C/svg%3E');
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .reveal-delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .reveal-delay-300 {
+            transition-delay: 300ms;
+        }
+
+        /* Mobile Menu Utilities */
+        #mobile-menu {
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.open {
+            max-height: 500px;
+            /* Adjust according to content size */
+            opacity: 1;
+        }
+
+        /* Navbar Scrolled State */
+        nav.scrolled {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+
+        /* Apply Button Hover Animation */
+        .apply-btn {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .apply-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #735c00;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-out;
+            z-index: -1;
+        }
+
+        .apply-btn:hover::after {
+            transform: translateY(0);
+        }
+
+        /* Animated Campus Background */
+        .campus-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .campus-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.12;
+            animation: kenBurns 22s ease-in-out infinite alternate;
+            transform-origin: center center;
+            filter: blur(1px) saturate(0.7);
+        }
+        @keyframes kenBurns {
+            0%   { transform: scale(1)    translateX(0)     translateY(0); }
+            33%  { transform: scale(1.06) translateX(-1%)   translateY(-1%); }
+            66%  { transform: scale(1.04) translateX(1%)    translateY(0.5%); }
+            100% { transform: scale(1.08) translateX(-0.5%) translateY(-1.5%); }
+        }
+        .campus-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(250,249,245,0.92) 0%, rgba(250,249,245,0.80) 50%, rgba(250,249,245,0.92) 100%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface text-on-surface font-body antialiased relative selection:bg-secondary selection:text-on-secondary">
+    <!-- Animated Campus Life Background -->
+    <div class="campus-bg">
+        <img src="campus_bg.jpg" alt="TCE Campus Life" />
+    </div>
+    <div class="fixed inset-0 texture-overlay z-0"></div>
+
+    <!-- TopNavBar -->
+    <nav id="navbar"
+        class="fixed top-0 w-full z-50 bg-white/85 dark:bg-[#000511]/85 backdrop-blur-xl shadow-[0_24px_40px_-4px_rgba(0,0,0,0.05)] transition-all duration-300">
+        <div class="container mx-auto px-6 md:px-12 py-4 md:py-6 transition-all duration-300" id="nav-container">
+            <div class="flex justify-between items-center w-full">
+                <!-- Logo -->
+                <a href="index.html"
+                    class="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform origin-left">
+                    <img src="logo.png" alt="TCE Logo" class="h-12 md:h-16 w-auto">
+                    <span
+                        class="font-serif font-bold text-lg md:text-xl tracking-tight text-[#001e40] dark:text-white leading-none uppercase">
+                        Tamilnadu College <br class="hidden sm:block">of Engineering
+                    </span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex space-x-8">
+                    <a href="admissions.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Admissions</a>
+                    <a href="academics.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Academics</a>
+                    <a href="research.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Research</a>
+                    <a href="campus.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Campus</a>
+                    <a href="alumni.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Alumni</a>
+                </div>
+
+                <!-- Desktop End Actions -->
+                <div class="hidden lg:flex items-center gap-6">
+                    <button id="search-open-btn" class="text-[#001e40] hover:text-[#735c00] transition-transform hover:scale-110" aria-label="Open Search">
+                        <span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 0;">search</span>
+                    </button>
+                    <button
+                        class="apply-btn bg-[#001e40] text-white px-6 py-2 text-sm uppercase tracking-wider font-bold transition-all shadow-sm">
+                        <span>Apply Now</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden text-[#001e40] dark:text-white p-2">
+                    <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="lg:hidden mt-4 bg-white/5 dark:bg-black/5 rounded-lg">
+                <div class="flex flex-col space-y-4 py-4 px-2">
+                    <a href="admissions.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Admissions</a>
+                    <a href="academics.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Academics</a>
+                    <a href="research.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Research</a>
+                    <a href="campus.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Campus</a>
+                    <a href="alumni.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Alumni</a>
+                    <div class="pt-4 flex items-center justify-between">
+                        <button class="text-[#001e40] dark:text-white p-2">
+                            <span class="material-symbols-outlined">search</span>
+                        </button>
+                        <button
+                            class="bg-[#001e40] text-white px-6 py-3 rounded-sm text-sm uppercase tracking-wider font-bold flex-1 ml-4 shadow-md">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-[120px] md:pt-32">
+        
+    <!-- Hero Section -->
+    <section class="relative min-h-[55vh] flex items-center justify-center overflow-hidden rounded-b-[3rem] md:rounded-b-[4rem]">
+        <div class="absolute inset-0 z-0">
+            <img src="academics_bg.jpg" alt="TCE Academic Building" class="w-full h-full object-cover opacity-70" />
+            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-surface/10"></div>
+        </div>
+        <div class="relative z-10 text-center px-6 reveal">
+            <span class="inline-block text-secondary font-bold uppercase tracking-[0.2em] text-xs mb-4">Tamil Nadu College of Engineering</span>
+            <h1 class="font-headline text-5xl md:text-6xl text-primary-container mb-4">Campus Facilities</h1>
+            <p class="font-body text-lg text-on-surface-variant max-w-2xl mx-auto">A world-class campus built to support academic excellence, innovation, and student well-being.</p>
+        </div>
+    </section>
+
+    <!-- Facility Tabs -->
+    <section class="py-16 px-6 lg:px-24 max-w-7xl mx-auto">
+
+        <!-- Tab Buttons -->
+        <div class="flex flex-wrap gap-3 mb-12 reveal" id="facility-tabs">
+            <button onclick="showTab('techno')"  id="tab-techno"  class="tab-btn active-tab px-5 py-2.5 text-sm font-bold uppercase tracking-wider border-b-2 transition-all duration-300">Techno Park</button>
+            <button onclick="showTab('hostel')"  id="tab-hostel"  class="tab-btn px-5 py-2.5 text-sm font-bold uppercase tracking-wider border-b-2 transition-all duration-300">Hostel</button>
+            <button onclick="showTab('auditorium')" id="tab-auditorium" class="tab-btn px-5 py-2.5 text-sm font-bold uppercase tracking-wider border-b-2 transition-all duration-300">Auditorium</button>
+            <button onclick="showTab('library')" id="tab-library" class="tab-btn px-5 py-2.5 text-sm font-bold uppercase tracking-wider border-b-2 transition-all duration-300">Central Library</button>
+            <button onclick="showTab('sports')"  id="tab-sports"  class="tab-btn px-5 py-2.5 text-sm font-bold uppercase tracking-wider border-b-2 transition-all duration-300">Physical Education</button>
+            <button onclick="showTab('transport')" id="tab-transport" class="tab-btn px-5 py-2.5 text-sm font-bold uppercase tracking-wider border-b-2 transition-all duration-300">Transport</button>
+        </div>
+
+        <!-- ── Techno Park ── -->
+        <div id="panel-techno" class="facility-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 reveal">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-px bg-secondary"></span>
+                        <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Infrastructure</span>
+                    </div>
+                    <h2 class="font-headline text-4xl text-primary-container">Techno Park</h2>
+                    <p class="text-on-surface-variant leading-relaxed">A state-of-the-art computing hub providing cutting-edge technology resources to students and staff across all departments.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">desktop_windows</span><span class="text-on-surface-variant text-sm">900 branded Desktops (Lenovo & Acer) provided in different laboratories located in various departments.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">dns</span><span class="text-on-surface-variant text-sm">4 Servers (IBM, Dell & HP) provided in common Computer Laboratory.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">print</span><span class="text-on-surface-variant text-sm">85 printers provided in various departments for both students & staff use.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">power</span><span class="text-on-surface-variant text-sm">300 KVA capacity UPS installed in different laboratories.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">security</span><span class="text-on-surface-variant text-sm">Campus Internet Traffic monitored through a High-Performance Firewall for spam, virus, and intrusion detection.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">lan</span><span class="text-on-surface-variant text-sm">All computers networked using 10/100/1000 Mbps Ethernet LAN with manageable and unmanageable switches.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">fiber_manual_record</span><span class="text-on-surface-variant text-sm">Entire campus interconnected with optical Fiber Cable.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">wifi</span><span class="text-on-surface-variant text-sm">Campus enabled with Wi-Fi connectivity throughout.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">speed</span><span class="text-on-surface-variant text-sm">Internet bandwidth of 64 Mbps (1:1 symmetric) over leased circuit — more than 1200 users at comfortable speed.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">schedule</span><span class="text-on-surface-variant text-sm">Computer Labs kept open until 6:00 PM after normal working hours.</span></li>
+                    </ul>
+                </div>
+                <div class="reveal reveal-delay-100">
+                    <img src="technopark.jpg" alt="TCE Techno Park Building" class="w-full h-auto object-cover shadow-xl" />
+                    <div class="mt-4 grid grid-cols-3 gap-3">
+                        <div class="bg-primary-container p-4 text-center">
+                            <p class="font-headline text-2xl text-secondary-fixed font-bold">900+</p>
+                            <p class="text-white/70 text-xs mt-1 font-body">Computers</p>
+                        </div>
+                        <div class="bg-primary-container p-4 text-center">
+                            <p class="font-headline text-2xl text-secondary-fixed font-bold">64 Mbps</p>
+                            <p class="text-white/70 text-xs mt-1 font-body">Internet Speed</p>
+                        </div>
+                        <div class="bg-primary-container p-4 text-center">
+                            <p class="font-headline text-2xl text-secondary-fixed font-bold">1200+</p>
+                            <p class="text-white/70 text-xs mt-1 font-body">Users Supported</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Hostel ── -->
+        <div id="panel-hostel" class="facility-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 reveal">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-px bg-secondary"></span>
+                        <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Accommodation</span>
+                    </div>
+                    <h2 class="font-headline text-4xl text-primary-container">Hostel</h2>
+                    <p class="text-on-surface-variant leading-relaxed">Hostel facility is available for both boys and girls separately with all basic amenities. The rooms are well furnished with cot, table, chair, fan, and storage racks.</p>
+                    <p class="text-on-surface-variant leading-relaxed">The gent's hostel has two separate blocks for first year and senior students with capacity to accommodate <strong>690 students</strong>. The ladies hostel has a total of <strong>50 rooms</strong> and accommodates <strong>650 students</strong>. Single, double, and multi-member rooms are available with Wi-Fi Internet connectivity. Both vegetarian and non-vegetarian foods on dining basis are provided in the mess.</p>
+                    <p class="text-on-surface-variant leading-relaxed">Facilities like Internet browsing, Library & Reading room, Medical Facilities, Laundry, Fitness centre, etc. are available. The hostel is managed by warden, deputy warden, and residential tutors.</p>
+
+                    <!-- Warden Details -->
+                    <div class="space-y-6 pt-4 border-t border-outline-variant/30">
+                        <div>
+                            <h3 class="font-headline text-xl text-primary-container mb-3">Men's Hostel Warden</h3>
+                            <p class="font-bold text-on-surface text-sm">Dr. M. Karthikeyan</p>
+                            <p class="text-on-surface-variant text-sm">Principal & Professor</p>
+                        </div>
+                        <div>
+                            <h3 class="font-headline text-xl text-primary-container mb-3">Men's Hostel Deputy Wardens</h3>
+                            <ul class="space-y-2 text-sm text-on-surface-variant">
+                                <li><span class="font-bold text-on-surface">Dr. M. Seethapathi</span> — Head of Department (Civil)</li>
+                                <li><span class="font-bold text-on-surface">Mr. T. Prabhakaran</span> — Asst. Professor</li>
+                                <li><span class="font-bold text-on-surface">Mr. K. Dhanasekaran</span> — Asst. Professor</li>
+                                <li><span class="font-bold text-on-surface">Mr. John Amirthalingam</span></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-headline text-xl text-primary-container mb-3">Girls Hostel Warden</h3>
+                            <p class="font-bold text-on-surface text-sm">Mrs. Karthiga Devi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4 reveal reveal-delay-100">
+                    <img src="hostel.jpg" alt="TCE Hostel Building" class="w-full h-72 object-cover shadow-xl" />
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-primary-container p-5 text-center">
+                            <p class="font-headline text-3xl text-secondary-fixed font-bold">690</p>
+                            <p class="text-white/70 text-sm mt-1 font-body">Men's Capacity</p>
+                        </div>
+                        <div class="bg-primary-container p-5 text-center">
+                            <p class="font-headline text-3xl text-secondary-fixed font-bold">650</p>
+                            <p class="text-white/70 text-sm mt-1 font-body">Women's Capacity</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-low border border-outline-variant/20 p-5 space-y-2">
+                        <p class="font-bold text-on-surface text-sm uppercase tracking-wider mb-3">Hostel Amenities</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1">Wi-Fi Internet</span>
+                            <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1">Medical Room</span>
+                            <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1">Mess / Dining</span>
+                            <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1">Fitness Centre</span>
+                            <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1">Reading Room</span>
+                            <span class="bg-secondary/10 text-secondary text-xs font-bold px-3 py-1">Laundry</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Auditorium ── -->
+        <div id="panel-auditorium" class="facility-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 reveal">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-px bg-secondary"></span>
+                        <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Events & Gatherings</span>
+                    </div>
+                    <h2 class="font-headline text-4xl text-primary-container">Auditorium</h2>
+                    <p class="text-on-surface-variant leading-relaxed">The TCE Auditorium is a grand, purpose-built venue that serves as the primary space for all college-level events, cultural festivals, graduation ceremonies, seminars, and distinguished speaker sessions.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">event_seat</span><span class="text-on-surface-variant text-sm">Large seating capacity suitable for entire student body gatherings.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">mic</span><span class="text-on-surface-variant text-sm">Professional audio-visual system with high-quality sound and projection infrastructure.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">light_mode</span><span class="text-on-surface-variant text-sm">Stage lighting setup for cultural and theatrical performances.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">ac_unit</span><span class="text-on-surface-variant text-sm">Air-conditioned hall with comfortable seating arrangements.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">celebration</span><span class="text-on-surface-variant text-sm">Hosts Annual Day, Cultural Fests, Convocation, and major college events.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">diversity_3</span><span class="text-on-surface-variant text-sm">Used for inter-college cultural festivals and functions organised by student associations.</span></li>
+                    </ul>
+                </div>
+                <div class="space-y-4 reveal reveal-delay-100">
+                    <img src="auditorium1.jpg" alt="TCE Auditorium Exterior" class="w-full h-64 object-cover shadow-xl" />
+                    <img src="auditorium2.jpg" alt="TCE Auditorium Side View" class="w-full h-64 object-cover shadow-xl" />
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Central Library ── -->
+        <div id="panel-library" class="facility-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 reveal">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-px bg-secondary"></span>
+                        <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Knowledge Centre</span>
+                    </div>
+                    <h2 class="font-headline text-4xl text-primary-container">Central Library</h2>
+                    <p class="text-on-surface-variant leading-relaxed">The Central Library at TCE is a comprehensive knowledge resource centre equipped with an extensive collection of books, journals, periodicals, and digital resources catering to all engineering and management disciplines.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">menu_book</span><span class="text-on-surface-variant text-sm">50,000+ volumes of books covering all engineering and management subjects.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">article</span><span class="text-on-surface-variant text-sm">Subscribed to national and international journals, periodicals, and magazines.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">computer</span><span class="text-on-surface-variant text-sm">Digital library section with access to IEEE Xplore, Springer, Elsevier, NPTEL, and more.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">schedule</span><span class="text-on-surface-variant text-sm">Open from 8:00 AM to 9:00 PM on all working days.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">wifi</span><span class="text-on-surface-variant text-sm">Wi-Fi enabled reading hall for students and staff.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">auto_stories</span><span class="text-on-surface-variant text-sm">Reprographic and scanning facilities available.</span></li>
+                    </ul>
+                </div>
+                <div class="space-y-4 reveal reveal-delay-100">
+                    <img src="library1.jpg" alt="TCE Library Reading Hall" class="w-full h-64 object-cover shadow-xl" />
+                    <img src="library2.jpg" alt="TCE Library Book Stacks" class="w-full h-64 object-cover shadow-xl" />
+                    <div class="mt-4 grid grid-cols-3 gap-3">
+                        <div class="bg-primary-container p-4 text-center">
+                            <p class="font-headline text-2xl text-secondary-fixed font-bold">50K+</p>
+                            <p class="text-white/70 text-xs mt-1 font-body">Books</p>
+                        </div>
+                        <div class="bg-primary-container p-4 text-center">
+                            <p class="font-headline text-2xl text-secondary-fixed font-bold">200+</p>
+                            <p class="text-white/70 text-xs mt-1 font-body">Journals</p>
+                        </div>
+                        <div class="bg-primary-container p-4 text-center">
+                            <p class="font-headline text-2xl text-secondary-fixed font-bold">13 hrs</p>
+                            <p class="text-white/70 text-xs mt-1 font-body">Daily Access</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Physical Education ── -->
+        <div id="panel-sports" class="facility-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 reveal">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-px bg-secondary"></span>
+                        <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Sports & Wellness</span>
+                    </div>
+                    <h2 class="font-headline text-4xl text-primary-container">Physical Education</h2>
+                    <p class="text-on-surface-variant leading-relaxed">TCE promotes holistic development through well-maintained sports facilities encouraging students to achieve excellence in both academics and athletics.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">sports_cricket</span><span class="text-on-surface-variant text-sm">Cricket ground and practice nets.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">sports_football</span><span class="text-on-surface-variant text-sm">Football and Volleyball courts.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">sports_basketball</span><span class="text-on-surface-variant text-sm">Basketball and Badminton courts.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">fitness_center</span><span class="text-on-surface-variant text-sm">Fully equipped gymnasium for students and staff.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">emoji_events</span><span class="text-on-surface-variant text-sm">Participation in inter-college and university-level tournaments.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">person</span><span class="text-on-surface-variant text-sm">Dedicated Physical Education Director guiding athletic programs.</span></li>
+                    </ul>
+                </div>
+                <div class="space-y-4 reveal reveal-delay-100">
+                    <img src="sports1.jpg" alt="TCE Throwball Court" class="w-full h-64 object-cover shadow-xl" />
+                    <img src="transport.jpg" alt="TCE Volleyball Court" class="w-full h-64 object-cover shadow-xl" />
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Transport ── -->
+        <div id="panel-transport" class="facility-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 reveal">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-px bg-secondary"></span>
+                        <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Connectivity</span>
+                    </div>
+                    <h2 class="font-headline text-4xl text-primary-container">Transport</h2>
+                    <p class="text-on-surface-variant leading-relaxed">TCE provides safe and reliable transportation for students and staff from various parts of Coimbatore city and surrounding areas, ensuring easy accessibility to the campus.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">directions_bus</span><span class="text-on-surface-variant text-sm">Fleet of college buses covering major routes across Coimbatore district.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">route</span><span class="text-on-surface-variant text-sm">Multiple routes connecting key areas and residential zones.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">schedule</span><span class="text-on-surface-variant text-sm">Timely pick-up and drop-off services aligned with college schedules.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">security</span><span class="text-on-surface-variant text-sm">Dedicated transport officer managing bus operations and safety.</span></li>
+                        <li class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">smartphone</span><span class="text-on-surface-variant text-sm">Bus pass facilities and seat reservations managed through the administrative office.</span></li>
+                    </ul>
+                </div>
+                <div class="reveal reveal-delay-100">
+                    <img src="sports2.jpg" alt="TCE College Buses" class="w-full h-auto object-cover shadow-xl" />
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <style>
+        .tab-btn { color: #44474e; border-color: transparent; }
+        .active-tab { color: #001e40; border-color: #735c00; }
+        .tab-btn:hover { color: #001e40; }
+    </style>
+    <script>
+        function showTab(name) {
+            document.querySelectorAll('.facility-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+            document.getElementById('panel-' + name).classList.remove('hidden');
+            document.getElementById('tab-' + name).classList.add('active-tab');
+        }
+    </script>
+    <!-- Footer -->
+    <footer
+        class="bg-[#000511] w-full border-t border-[#735c00]/20 relative z-10 py-16 md:py-24 text-center md:text-left">
+        <div
+            class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 px-6 md:px-20 w-full max-w-[1920px] mx-auto reveal">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-4 mb-4 md:mb-6">
+                    <img src="logo.png" alt="TCE Logo" class="h-12 md:h-16 w-auto">
+                    <span
+                        class="font-serif font-bold text-lg md:text-2xl tracking-widest text-white leading-tight uppercase">
+                        TCE Coimbatore
+                    </span>
+                </div>
+                <p class="font-serif text-xs md:text-sm leading-relaxed text-slate-400 max-w-sm mx-auto md:mx-0">
+                    © 2024 Tamil Nadu College of Engineering. <br>An Architectural Legacy.
+                </p>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1 md:mb-2 text-secondary-fixed">
+                    Legal</h4>
+                <a href="#"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Privacy
+                    Policy</a>
+                <a href="#"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Accessibility</a>
+                <a href="#"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Mandatory
+                    Disclosure</a>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1 md:mb-2 text-secondary-fixed">
+                    Connect</h4>
+                <a href="#"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Contact
+                    Registry</a>
+                <div class="flex gap-4 pt-2 justify-center md:justify-start">
+                    <a href="#"
+                        class="text-slate-400 hover:text-secondary-fixed hover:-translate-y-1 transition-all duration-300 bg-white/5 p-2 rounded-sm"><span
+                            class="material-symbols-outlined block">public</span></a>
+                    <a href="#"
+                        class="text-slate-400 hover:text-secondary-fixed hover:-translate-y-1 transition-all duration-300 bg-white/5 p-2 rounded-sm"><span
+                            class="material-symbols-outlined block">mail</span></a>
+                    <a href="#"
+                        class="text-slate-400 hover:text-secondary-fixed hover:-translate-y-1 transition-all duration-300 bg-white/5 p-2 rounded-sm"><span
+                            class="material-symbols-outlined block">location_on</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.contains('open');
+                if (isOpen) {
+                    mobileMenu.classList.remove('open');
+                    menuIcon.textContent = 'menu';
+                } else {
+                    mobileMenu.classList.add('open');
+                    menuIcon.textContent = 'close';
+                }
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    menuIcon.textContent = 'menu';
+                });
+            });
+
+            // 2. Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            const navContainer = document.getElementById('nav-container');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white/95', 'dark:bg-[#000511]/95');
+                    navContainer.classList.add('py-2', 'md:py-3');
+                    navContainer.classList.remove('py-4', 'md:py-6');
+                } else {
+                    navbar.classList.remove('bg-white/95', 'dark:bg-[#000511]/95');
+                    navContainer.classList.add('py-4', 'md:py-6');
+                    navContainer.classList.remove('py-2', 'md:py-3');
+                }
+            });
+
+            // 3. Scroll Reveal Animation Setup using Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once revealed
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+
+            // 4. Number Counter Animation for Stats
+            const counters = document.querySelectorAll('.counter');
+            let hasCounted = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasCounted) {
+                        hasCounted = true; // count only once
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const duration = 2000; // ms
+                            const increment = target / (duration / 16); // 60fps
+
+                            let current = 0;
+                            const updateCounter = () => {
+                                current += increment;
+                                if (current < target) {
+                                    counter.innerText = Math.ceil(current);
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            updateCounter();
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.getElementById('stats');
+            if (statsSection) {
+                counterObserver.observe(statsSection);
+            }
+        
+            // 5. Search Modal
+            const searchData = [
+                { title: "Computer Science Engineering", url: "academics.html", tag: "Department" },
+                { title: "Civil Engineering", url: "academics.html", tag: "Department" },
+                { title: "Electrical & Electronics Engineering", url: "academics.html", tag: "Department" },
+                { title: "Electronics & Communication Engineering", url: "academics.html", tag: "Department" },
+                { title: "Mechanical Engineering", url: "academics.html", tag: "Department" },
+                { title: "Instrumentation & Control Engineering", url: "academics.html", tag: "Department" },
+                { title: "Information Technology", url: "academics.html", tag: "Department" },
+                { title: "Artificial Intelligence & Data Science", url: "academics.html", tag: "Department" },
+                { title: "Automobile Engineering", url: "academics.html", tag: "Department" },
+                { title: "Master of Business Administration", url: "academics.html", tag: "Department" },
+                { title: "Admissions", url: "admissions.html", tag: "Page" },
+                { title: "Apply Now", url: "apply.html", tag: "Page" },
+                { title: "Research & Innovation", url: "research.html", tag: "Page" },
+                { title: "Campus Life & Clubs", url: "campus.html", tag: "Page" },
+                { title: "Alumni", url: "alumni.html", tag: "Page" },
+                { title: "Electronics Robotics Lab", url: "research.html", tag: "Lab" },
+                { title: "Techno Lab", url: "research.html", tag: "Lab" },
+                { title: "Instrumentation & Control Unit Lab", url: "research.html", tag: "Lab" },
+                { title: "Microcontroller Lab", url: "research.html", tag: "Lab" },
+                { title: "Fluid Mechanical Lab", url: "research.html", tag: "Lab" },
+                { title: "Autotech Lab", url: "research.html", tag: "Lab" },
+                { title: "Thermodynamic Lab", url: "research.html", tag: "Lab" },
+                { title: "Power Electronics Lab", url: "research.html", tag: "Lab" },
+                { title: "Circuit Lab", url: "research.html", tag: "Lab" },
+                { title: "Music Club", url: "campus.html", tag: "Club" },
+                { title: "NSS", url: "campus.html", tag: "Club" },
+                { title: "Rotaract Club", url: "campus.html", tag: "Club" },
+                { title: "Youth Red Cross", url: "campus.html", tag: "Club" },
+            ];
+
+            function openSearch() {
+                document.getElementById('search-modal').classList.remove('hidden');
+                document.getElementById('search-modal').classList.add('flex');
+                document.getElementById('search-input').focus();
+                document.body.style.overflow = 'hidden';
+                renderSearchResults('');
+            }
+            function closeSearch() {
+                document.getElementById('search-modal').classList.add('hidden');
+                document.getElementById('search-modal').classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+            function renderSearchResults(query) {
+                const container = document.getElementById('search-results');
+                const filtered = query.trim() === ''
+                    ? searchData.slice(0, 8)
+                    : searchData.filter(d => d.title.toLowerCase().includes(query.toLowerCase()));
+                if (filtered.length === 0) {
+                    container.innerHTML = '<p class="text-on-surface-variant text-center py-8">No results found.</p>';
+                    return;
+                }
+                container.innerHTML = filtered.map(item => `
+                    <a href="${item.url}" class="flex items-center gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors group">
+                        <div class="bg-surface-container-low rounded-lg p-2 group-hover:bg-secondary/10 transition-colors">
+                            <span class="material-symbols-outlined text-secondary">${item.tag === 'Department' ? 'school' : item.tag === 'Lab' ? 'science' : item.tag === 'Club' ? 'groups' : 'link'}</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-on-surface group-hover:text-secondary transition-colors">${item.title}</p>
+                            <p class="text-xs text-on-surface-variant">${item.tag}</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant ml-auto group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </a>
+                `).join('');
+            }
+
+            document.getElementById('search-open-btn').addEventListener('click', openSearch);
+            if (document.getElementById('search-open-btn-mobile')) {
+                document.getElementById('search-open-btn-mobile').addEventListener('click', openSearch);
+            }
+            document.getElementById('search-close-btn').addEventListener('click', closeSearch);
+            document.getElementById('search-input').addEventListener('input', e => renderSearchResults(e.target.value));
+            document.getElementById('search-modal').addEventListener('click', e => {
+                if (e.target === document.getElementById('search-modal')) closeSearch();
+            });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+        });
+    </script>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/60 backdrop-blur-md p-4" role="dialog" aria-modal="true">
+        <div class="bg-surface w-full max-w-2xl rounded-2xl shadow-2xl border border-outline-variant/40 overflow-hidden">
+            <!-- Search Input -->
+            <div class="flex items-center gap-3 px-6 py-4 border-b border-outline-variant/30">
+                <span class="material-symbols-outlined text-secondary">search</span>
+                <input id="search-input" type="text" placeholder="Search departments, labs, clubs, pages…"
+                    class="flex-1 bg-transparent text-on-surface placeholder:text-on-surface-variant font-body text-base focus:outline-none">
+                <button id="search-close-btn" class="text-on-surface-variant hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <!-- Results -->
+            <div id="search-results" class="p-4 max-h-[60vh] overflow-y-auto space-y-1"></div>
+            <div class="px-6 py-3 border-t border-outline-variant/30 text-xs text-on-surface-variant flex gap-4">
+                <span><kbd class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-mono">↵</kbd> to visit</span>
+                <span><kbd class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-mono">Esc</kbd> to close</span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

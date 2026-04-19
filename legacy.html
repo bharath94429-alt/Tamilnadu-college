@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Legacy — Tamilnadu College of Engineering</title>
+    <meta name="description" content="Explore the rich legacy and heritage of Tamilnadu College of Engineering – the first self-financing engineering college in Tamil Nadu, established in 1984.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-fixed": "#ffe088",
+                        "outline": "#74777f",
+                        "on-secondary-container": "#745c00",
+                        "secondary": "#735c00",
+                        "primary-fixed": "#d5e3ff",
+                        "outline-variant": "#c4c6cf",
+                        "on-surface-variant": "#44474e",
+                        "surface": "#faf9f5",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#001b3b",
+                        "on-surface": "#1b1c1a",
+                        "primary-container": "#001e40",
+                        "surface-container-low": "#f4f4f0",
+                        "primary-fixed-dim": "#afc8f2",
+                        "primary": "#000511",
+                        "surface-container": "#efeeea",
+                        "surface-container-high": "#e9e8e4",
+                        "inverse-surface": "#2f312e"
+                    },
+                    fontFamily: {
+                        headline: ["Noto Serif", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+        .reveal-delay-400 { transition-delay: 400ms; }
+
+        #mobile-menu {
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+        nav.scrolled {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Timeline connector line */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, #735c00 10%, #735c00 90%, transparent);
+            transform: translateX(-50%);
+        }
+
+        /* Parallax hero */
+        .hero-parallax {
+            will-change: transform;
+        }
+
+        /* Stat number glow */
+        .stat-glow {
+            text-shadow: 0 0 30px rgba(255, 224, 136, 0.4);
+        }
+
+        /* Section divider wave */
+        .wave-divider svg {
+            display: block;
+        }
+
+        .apply-btn {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .apply-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #735c00;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-out;
+            z-index: -1;
+        }
+        .apply-btn:hover::after { transform: translateY(0); }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 bg-white/85 dark:bg-[#000511]/85 backdrop-blur-xl shadow-[0_24px_40px_-4px_rgba(0,0,0,0.05)] transition-all duration-300">
+        <div class="container mx-auto px-6 md:px-12 py-4 md:py-6 transition-all duration-300" id="nav-container">
+            <div class="flex justify-between items-center w-full">
+                <a href="index.html" class="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform origin-left">
+                    <img src="logo.png" alt="TCE Logo" class="h-12 md:h-16 w-auto">
+                    <span class="font-serif font-bold text-lg md:text-xl tracking-tight text-[#001e40] dark:text-white leading-none uppercase">
+                        Tamilnadu College <br class="hidden sm:block">of Engineering
+                    </span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex space-x-8">
+                    <a href="admissions.html" class="font-serif tracking-tight text-lg text-[#001e40] opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Admissions</a>
+                    <a href="academics.html" class="font-serif tracking-tight text-lg text-[#001e40] opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Academics</a>
+                    <a href="research.html" class="font-serif tracking-tight text-lg text-[#001e40] opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Research</a>
+                    <a href="campus.html" class="font-serif tracking-tight text-lg text-[#001e40] opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Campus</a>
+                    <a href="alumni.html" class="font-serif tracking-tight text-lg text-[#001e40] opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Alumni</a>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-6">
+                    <a href="admissions.html" class="apply-btn bg-[#001e40] text-white px-6 py-2 text-sm uppercase tracking-wider font-bold transition-all shadow-sm">
+                        <span>Apply Now</span>
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="lg:hidden text-[#001e40] dark:text-white p-2">
+                    <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="lg:hidden mt-4">
+                <div class="flex flex-col space-y-4 py-4 px-2">
+                    <a href="admissions.html" class="mobile-link text-[#001e40] font-serif text-lg font-medium border-b border-gray-200 pb-2">Admissions</a>
+                    <a href="academics.html" class="mobile-link text-[#001e40] font-serif text-lg font-medium border-b border-gray-200 pb-2">Academics</a>
+                    <a href="research.html" class="mobile-link text-[#001e40] font-serif text-lg font-medium border-b border-gray-200 pb-2">Research</a>
+                    <a href="campus.html" class="mobile-link text-[#001e40] font-serif text-lg font-medium border-b border-gray-200 pb-2">Campus</a>
+                    <a href="alumni.html" class="mobile-link text-[#001e40] font-serif text-lg font-medium border-b border-gray-200 pb-2">Alumni</a>
+                    <a href="admissions.html" class="bg-[#001e40] text-white px-6 py-3 text-sm uppercase tracking-wider font-bold text-center shadow-md">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+
+        <!-- ══════════════════════════════════ -->
+        <!-- Hero Section                       -->
+        <!-- ══════════════════════════════════ -->
+        <section class="relative min-h-screen flex items-end pb-24 overflow-hidden">
+            <!-- Background -->
+            <div class="absolute inset-0 z-0">
+                <img src="legacy_building.jpg" alt="TCE Campus Building"
+                    class="hero-parallax w-full h-full object-cover scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/50 to-[#000511]/10"></div>
+            </div>
+
+            <!-- Breadcrumb -->
+            <div class="absolute top-32 left-6 lg:left-24 z-20 flex items-center gap-2 text-white/60 text-sm font-body">
+                <a href="index.html" class="hover:text-secondary transition-colors">Home</a>
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+                <span class="text-secondary font-bold">Our Legacy</span>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10 max-w-[1920px] mx-auto px-6 lg:px-24 w-full">
+                <div class="max-w-3xl reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-12 h-px bg-secondary"></span>
+                        <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs">Established 1984</span>
+                    </div>
+                    <h1 class="font-headline text-5xl md:text-7xl lg:text-8xl text-white leading-[1.0] tracking-tight mb-8">
+                        Four Decades<br>
+                        <span class="text-secondary-fixed italic">of Excellence</span>
+                    </h1>
+                    <p class="font-body text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed mb-10">
+                        Tamilnadu College of Engineering — the first self-financing engineering institution in Tamil Nadu — has been shaping the engineers and innovators who power India's growth for over 40 years.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="admissions.html"
+                            class="inline-flex items-center gap-3 bg-secondary text-white px-8 py-4 text-sm uppercase tracking-wider font-bold hover:bg-[#574500] hover:-translate-y-1 transition-all duration-300 shadow-lg">
+                            Start Your Journey
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </a>
+                        <a href="#timeline"
+                            class="inline-flex items-center gap-3 border border-white/30 text-white px-8 py-4 text-sm uppercase tracking-wider font-bold hover:border-secondary hover:text-secondary transition-all duration-300">
+                            View Timeline
+                            <span class="material-symbols-outlined text-lg">expand_more</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 right-8 z-20 flex flex-col items-center gap-2 text-white/40">
+                <span class="font-body text-xs uppercase tracking-widest">Scroll</span>
+                <div class="w-px h-12 bg-gradient-to-b from-white/40 to-transparent animate-pulse"></div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- Mission Strip                      -->
+        <!-- ══════════════════════════════════ -->
+        <section class="bg-primary-container py-16 md:py-20 px-6 lg:px-24">
+            <div class="max-w-[1920px] mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                    <div class="reveal">
+                        <span class="text-secondary-fixed font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Our Mission</span>
+                        <h2 class="font-headline text-3xl md:text-4xl text-white leading-tight mb-6">
+                            Empowering Every Student to Become a Force of Change
+                        </h2>
+                        <p class="text-white/70 font-body leading-relaxed">
+                            We are committed to providing quality technical education that cultivates critical thinking, ethical leadership, and a passion for innovation — producing graduates ready to solve tomorrow's most pressing challenges.
+                        </p>
+                    </div>
+                    <div class="reveal reveal-delay-200">
+                        <blockquote class="border-l-4 border-secondary pl-8">
+                            <p class="font-headline text-xl md:text-2xl text-white/90 italic leading-relaxed mb-4">
+                                "The first self-financing engineering college in Tamil Nadu, TCE has always stood at the intersection of tradition and innovation."
+                            </p>
+                            <cite class="text-secondary-fixed font-bold text-sm uppercase tracking-wider not-italic">— TCE Founding Charter, 1984</cite>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- Milestone Stats                    -->
+        <!-- ══════════════════════════════════ -->
+        <section id="stats-legacy" class="py-24 md:py-32 bg-surface">
+            <div class="max-w-[1920px] mx-auto px-6 lg:px-24">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs mb-4 block">By The Numbers</span>
+                    <h2 class="font-headline text-4xl md:text-5xl text-primary-container">A Legacy in Numbers</h2>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+                    <div class="text-center reveal">
+                        <p class="font-headline text-5xl md:text-6xl text-secondary stat-glow mb-2">
+                            <span class="counter-legacy" data-target="1984">1984</span>
+                        </p>
+                        <p class="font-body text-xs md:text-sm uppercase tracking-[0.1em] text-on-surface-variant">Year Established</p>
+                    </div>
+                    <div class="text-center reveal reveal-delay-100">
+                        <div class="flex items-end justify-center">
+                            <p class="font-headline text-5xl md:text-6xl text-secondary stat-glow mb-2 counter-legacy" data-target="42">0</p>
+                            <span class="font-headline text-3xl text-secondary mb-2 ml-1">+</span>
+                        </div>
+                        <p class="font-body text-xs md:text-sm uppercase tracking-[0.1em] text-on-surface-variant">Years of Heritage</p>
+                    </div>
+                    <div class="text-center reveal reveal-delay-200">
+                        <div class="flex items-end justify-center">
+                            <p class="font-headline text-5xl md:text-6xl text-secondary stat-glow mb-2 counter-legacy" data-target="30">0</p>
+                            <span class="font-headline text-3xl text-secondary mb-2 ml-1">k+</span>
+                        </div>
+                        <p class="font-body text-xs md:text-sm uppercase tracking-[0.1em] text-on-surface-variant">Alumni Worldwide</p>
+                    </div>
+                    <div class="text-center reveal reveal-delay-300">
+                        <div class="flex items-end justify-center">
+                            <p class="font-headline text-5xl md:text-6xl text-secondary stat-glow mb-2 counter-legacy" data-target="10">0</p>
+                            <span class="font-headline text-3xl text-secondary mb-2 ml-1">+</span>
+                        </div>
+                        <p class="font-body text-xs md:text-sm uppercase tracking-[0.1em] text-on-surface-variant">Departments</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- Timeline                           -->
+        <!-- ══════════════════════════════════ -->
+        <section id="timeline" class="py-24 md:py-32 bg-[#f2f3f5] relative">
+            <div class="max-w-[1920px] mx-auto px-6 lg:px-24">
+                <div class="text-center mb-20 reveal">
+                    <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Our History</span>
+                    <h2 class="font-headline text-4xl md:text-5xl text-primary-container">Milestones That Defined Us</h2>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="relative max-w-5xl mx-auto">
+                    <!-- Vertical line -->
+                    <div class="hidden md:block timeline-line"></div>
+
+                    <!-- Timeline Items -->
+                    <div class="space-y-12 md:space-y-0">
+
+                        <!-- 1984 -->
+                        <div class="relative md:grid md:grid-cols-2 md:gap-16 md:items-center md:pb-20">
+                            <div class="md:text-right reveal">
+                                <div class="inline-block bg-primary-container px-4 py-1 mb-4">
+                                    <span class="font-headline text-secondary-fixed text-lg font-bold">1984</span>
+                                </div>
+                                <h3 class="font-headline text-xl md:text-2xl text-primary-container mb-3">The Founding</h3>
+                                <p class="text-on-surface-variant font-body text-sm leading-relaxed">Tamilnadu College of Engineering was established as the <strong>first self-financing engineering college in Tamil Nadu</strong>, setting a pioneering precedent for technical education in the state.</p>
+                            </div>
+                            <!-- Dot -->
+                            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-secondary border-4 border-surface z-10 shadow-lg"></div>
+                            <div class="hidden md:block reveal reveal-delay-200">
+                                <div class="bg-white p-6 shadow-sm border border-outline-variant/20 hover:-translate-y-1 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-4xl text-secondary mb-3 block">school</span>
+                                    <p class="font-body text-sm text-on-surface-variant">The gates of TCE opened to the first batch of engineering students, launching a legacy of excellence that would span decades.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1990 -->
+                        <div class="relative md:grid md:grid-cols-2 md:gap-16 md:items-center md:pb-20">
+                            <div class="hidden md:block reveal">
+                                <div class="bg-white p-6 shadow-sm border border-outline-variant/20 hover:-translate-y-1 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-4xl text-secondary mb-3 block">expand_circle_right</span>
+                                    <p class="font-body text-sm text-on-surface-variant">New departments were inaugurated, tripling the number of available engineering programs and expanding the college's academic footprint.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-secondary border-4 border-surface z-10 shadow-lg"></div>
+                            <div class="reveal reveal-delay-200">
+                                <div class="inline-block bg-primary-container px-4 py-1 mb-4">
+                                    <span class="font-headline text-secondary-fixed text-lg font-bold">1990s</span>
+                                </div>
+                                <h3 class="font-headline text-xl md:text-2xl text-primary-container mb-3">Academic Expansion</h3>
+                                <p class="text-on-surface-variant font-body text-sm leading-relaxed">TCE dramatically expanded its academic offerings, adding Electronics, Mechanical, Civil, and Electrical departments to meet the growing demand for technically skilled graduates in Tamil Nadu.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2000 -->
+                        <div class="relative md:grid md:grid-cols-2 md:gap-16 md:items-center md:pb-20">
+                            <div class="md:text-right reveal">
+                                <div class="inline-block bg-primary-container px-4 py-1 mb-4">
+                                    <span class="font-headline text-secondary-fixed text-lg font-bold">2000s</span>
+                                </div>
+                                <h3 class="font-headline text-xl md:text-2xl text-primary-container mb-3">Anna University Affiliation</h3>
+                                <p class="text-on-surface-variant font-body text-sm leading-relaxed">TCE successfully secured affiliation with <strong>Anna University, Chennai</strong> — one of India's most prestigious technical universities — elevating the academic standing and credibility of its degrees.</p>
+                            </div>
+                            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-secondary border-4 border-surface z-10 shadow-lg"></div>
+                            <div class="hidden md:block reveal reveal-delay-200">
+                                <div class="bg-white p-6 shadow-sm border border-outline-variant/20 hover:-translate-y-1 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-4xl text-secondary mb-3 block">verified</span>
+                                    <p class="font-body text-sm text-on-surface-variant">Affiliation with Anna University brought rigorous academic standards, research culture, and enhanced industry partnerships to TCE.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AICTE -->
+                        <div class="relative md:grid md:grid-cols-2 md:gap-16 md:items-center md:pb-20">
+                            <div class="hidden md:block reveal">
+                                <div class="bg-white p-6 shadow-sm border border-outline-variant/20 hover:-translate-y-1 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-4xl text-secondary mb-3 block">workspace_premium</span>
+                                    <p class="font-body text-sm text-on-surface-variant">AICTE approval validated TCE's curriculum, faculty qualifications, and infrastructure as meeting national standards for technical education.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-secondary border-4 border-surface z-10 shadow-lg"></div>
+                            <div class="reveal reveal-delay-200">
+                                <div class="inline-block bg-primary-container px-4 py-1 mb-4">
+                                    <span class="font-headline text-secondary-fixed text-lg font-bold">AICTE</span>
+                                </div>
+                                <h3 class="font-headline text-xl md:text-2xl text-primary-container mb-3">National Accreditation</h3>
+                                <p class="text-on-surface-variant font-body text-sm leading-relaxed">The All India Council for Technical Education (AICTE) officially approved TCE, confirming its status as a nationally recognized institution in the field of engineering and technology.</p>
+                            </div>
+                        </div>
+
+                        <!-- NAAC Grade A -->
+                        <div class="relative md:grid md:grid-cols-2 md:gap-16 md:items-center md:pb-20">
+                            <div class="md:text-right reveal">
+                                <div class="inline-block bg-primary-container px-4 py-1 mb-4">
+                                    <span class="font-headline text-secondary-fixed text-lg font-bold">NAAC</span>
+                                </div>
+                                <h3 class="font-headline text-xl md:text-2xl text-primary-container mb-3">Grade 'A' — NAAC Accreditation</h3>
+                                <p class="text-on-surface-variant font-body text-sm leading-relaxed">TCE was accredited with the prestigious <strong>Grade 'A'</strong> by the National Assessment and Accreditation Council (NAAC), recognising the high quality of academic programs, research output, and campus infrastructure.</p>
+                            </div>
+                            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-secondary-fixed border-4 border-surface z-10 shadow-lg shadow-secondary/30"></div>
+                            <div class="hidden md:block reveal reveal-delay-200">
+                                <div class="bg-primary-container p-6 shadow-lg border border-secondary/20 hover:-translate-y-1 transition-transform duration-300">
+                                    <p class="font-headline text-5xl text-secondary-fixed mb-2 font-bold">A</p>
+                                    <p class="font-body text-sm text-white/80">NAAC Accreditation — the highest recognition for academic quality and institutional excellence in India.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today -->
+                        <div class="relative md:grid md:grid-cols-2 md:gap-16 md:items-center">
+                            <div class="hidden md:block reveal">
+                                <div class="bg-white p-6 shadow-sm border border-outline-variant/20 hover:-translate-y-1 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-4xl text-secondary mb-3 block">rocket_launch</span>
+                                    <p class="font-body text-sm text-on-surface-variant">Today, TCE stands as a beacon of technical education excellence, preparing students for a world being transformed by AI, clean energy, and digital innovation.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-secondary border-4 border-surface z-10 shadow-lg"></div>
+                            <div class="reveal reveal-delay-200">
+                                <div class="inline-block bg-secondary px-4 py-1 mb-4">
+                                    <span class="font-headline text-white text-lg font-bold">Today</span>
+                                </div>
+                                <h3 class="font-headline text-xl md:text-2xl text-primary-container mb-3">The Future is Being Built Here</h3>
+                                <p class="text-on-surface-variant font-body text-sm leading-relaxed">With over 10 undergraduate and postgraduate programs, world-class research laboratories, active industry partnerships, and a 98% placement record, TCE continues to script its legacy — one graduate at a time.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /timeline items -->
+                </div><!-- /timeline container -->
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- Pillars of Excellence              -->
+        <!-- ══════════════════════════════════ -->
+        <section class="py-24 md:py-32 bg-surface">
+            <div class="max-w-[1920px] mx-auto px-6 lg:px-24">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs mb-4 block">What Makes Us</span>
+                    <h2 class="font-headline text-4xl md:text-5xl text-primary-container">Pillars of Our Excellence</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="group p-8 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal">
+                        <span class="material-symbols-outlined text-5xl text-secondary mb-6 block group-hover:scale-110 transition-transform duration-300" style="font-variation-settings: 'FILL' 0;">emoji_events</span>
+                        <h3 class="font-headline text-xl text-primary-container mb-3">Academic Excellence</h3>
+                        <p class="font-body text-sm text-on-surface-variant leading-relaxed">Rigorous curriculum designed in consultation with industry leaders and Anna University, ensuring our graduates are job-ready from day one.</p>
+                    </div>
+                    <div class="group p-8 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal reveal-delay-100">
+                        <span class="material-symbols-outlined text-5xl text-secondary mb-6 block group-hover:scale-110 transition-transform duration-300" style="font-variation-settings: 'FILL' 0;">science</span>
+                        <h3 class="font-headline text-xl text-primary-container mb-3">Research & Innovation</h3>
+                        <p class="font-body text-sm text-on-surface-variant leading-relaxed">State-of-the-art laboratories in robotics, electronics, thermodynamics, and more foster a deep culture of curiosity and discovery.</p>
+                    </div>
+                    <div class="group p-8 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal reveal-delay-200">
+                        <span class="material-symbols-outlined text-5xl text-secondary mb-6 block group-hover:scale-110 transition-transform duration-300" style="font-variation-settings: 'FILL' 0;">handshake</span>
+                        <h3 class="font-headline text-xl text-primary-container mb-3">Industry Partnerships</h3>
+                        <p class="font-body text-sm text-on-surface-variant leading-relaxed">Strong MoUs with leading firms provide students internship opportunities, live projects, and direct pathways to top-tier employment.</p>
+                    </div>
+                    <div class="group p-8 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal reveal-delay-100">
+                        <span class="material-symbols-outlined text-5xl text-secondary mb-6 block group-hover:scale-110 transition-transform duration-300" style="font-variation-settings: 'FILL' 0;">groups</span>
+                        <h3 class="font-headline text-xl text-primary-container mb-3">Vibrant Campus Life</h3>
+                        <p class="font-body text-sm text-on-surface-variant leading-relaxed">12+ student clubs, NSS, Rotaract, YRC, and cultural events shape well-rounded individuals beyond the classroom.</p>
+                    </div>
+                    <div class="group p-8 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal reveal-delay-200">
+                        <span class="material-symbols-outlined text-5xl text-secondary mb-6 block group-hover:scale-110 transition-transform duration-300" style="font-variation-settings: 'FILL' 0;">trending_up</span>
+                        <h3 class="font-headline text-xl text-primary-container mb-3">98% Placement Rate</h3>
+                        <p class="font-body text-sm text-on-surface-variant leading-relaxed">A dedicated Training & Placement Cell with connects students to leading companies in India and abroad.</p>
+                    </div>
+                    <div class="group p-8 bg-surface-container-low border border-outline-variant/20 hover:border-secondary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 reveal reveal-delay-300">
+                        <span class="material-symbols-outlined text-5xl text-secondary mb-6 block group-hover:scale-110 transition-transform duration-300" style="font-variation-settings: 'FILL' 0;">public</span>
+                        <h3 class="font-headline text-xl text-primary-container mb-3">30,000+ Global Alumni</h3>
+                        <p class="font-body text-sm text-on-surface-variant leading-relaxed">A strong worldwide network of TCE alumni leading organisations, founding startups, and driving research across six continents.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- CTA Section                        -->
+        <!-- ══════════════════════════════════ -->
+        <section class="relative py-32 md:py-40 overflow-hidden bg-primary-container text-center px-6">
+            <!-- Decorative -->
+            <div class="absolute top-0 left-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+
+            <div class="relative z-10 reveal max-w-3xl mx-auto">
+                <span class="text-secondary-fixed font-bold uppercase tracking-[0.2em] text-xs mb-6 block">Be Part of the Story</span>
+                <h2 class="font-headline text-4xl md:text-6xl text-white mb-6 leading-tight">
+                    Your Legacy Starts<br>
+                    <span class="text-secondary-fixed italic">Here, Today.</span>
+                </h2>
+                <p class="font-body text-white/70 text-lg mb-10 max-w-xl mx-auto">
+                    Join thousands of alumni who began their journey at TCE. Admissions for Academic Year 2026–27 are now open.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a href="admissions.html"
+                        class="inline-flex items-center gap-3 bg-secondary text-white px-10 py-4 text-sm uppercase tracking-wider font-bold hover:bg-[#574500] hover:-translate-y-1 transition-all duration-300 shadow-lg">
+                        Start Your Journey
+                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </a>
+                    <a href="index.html"
+                        class="inline-flex items-center gap-3 border border-white/30 text-white px-10 py-4 text-sm uppercase tracking-wider font-bold hover:border-secondary-fixed hover:text-secondary-fixed transition-all duration-300">
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#000511] w-full border-t border-[#735c00]/20 relative z-10 py-16 md:py-24 text-center md:text-left">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 px-6 md:px-20 w-full max-w-[1920px] mx-auto">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-4 mb-4 md:mb-6 justify-center md:justify-start">
+                    <img src="logo.png" alt="TCE Logo" class="h-12 md:h-16 w-auto">
+                    <span class="font-serif font-bold text-lg md:text-2xl tracking-widest text-white leading-tight uppercase">TCE Coimbatore</span>
+                </div>
+                <p class="font-serif text-xs md:text-sm leading-relaxed text-slate-400 max-w-sm mx-auto md:mx-0">
+                    Tamilnadu College of Engineering<br>
+                    Karumathampatti, Coimbatore – 641659<br>
+                    info@tnce.ac.in &nbsp;|&nbsp; +91 93454 83338
+                </p>
+            </div>
+            <div class="flex flex-col space-y-3">
+                <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1 md:mb-2 text-secondary-fixed">Quick Links</h4>
+                <a href="admissions.html" class="font-serif text-sm text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all">Admissions</a>
+                <a href="academics.html" class="font-serif text-sm text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all">Academics</a>
+                <a href="research.html" class="font-serif text-sm text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all">Research</a>
+                <a href="campus.html" class="font-serif text-sm text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all">Campus Life</a>
+            </div>
+            <div class="flex flex-col space-y-3">
+                <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1 md:mb-2 text-secondary-fixed">Connect</h4>
+                <a href="mailto:info@tnce.ac.in" class="font-serif text-sm text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all">info@tnce.ac.in</a>
+                <a href="tel:+919345483338" class="font-serif text-sm text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all">+91 93454 83338</a>
+                <a href="tel:04212334944" class="font-serif text-sm text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all">0421-233-4944</a>
+            </div>
+        </div>
+        <div class="mt-12 pt-6 border-t border-white/5 px-6 md:px-20 max-w-[1920px] mx-auto text-center">
+            <p class="text-slate-600 text-xs font-body">© 1984–2026 Tamilnadu College of Engineering. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Mobile Menu
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.contains('open');
+                mobileMenu.classList.toggle('open', !isOpen);
+                menuIcon.textContent = isOpen ? 'menu' : 'close';
+            });
+
+            // Navbar scroll
+            const navbar = document.getElementById('navbar');
+            const navContainer = document.getElementById('nav-container');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled', 'bg-white/95');
+                    navContainer.classList.add('py-2', 'md:py-3');
+                    navContainer.classList.remove('py-4', 'md:py-6');
+                } else {
+                    navbar.classList.remove('scrolled', 'bg-white/95');
+                    navContainer.classList.add('py-4', 'md:py-6');
+                    navContainer.classList.remove('py-2', 'md:py-3');
+                }
+            });
+
+            // Scroll Reveal
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Counter Animation for legacy stats (skip the year 1984)
+            const counters = document.querySelectorAll('.counter-legacy');
+            let hasCounted = false;
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasCounted) {
+                        hasCounted = true;
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            // Year 1984 should display as static
+                            if (target === 1984) { counter.innerText = '1984'; return; }
+                            const duration = 2000;
+                            const increment = target / (duration / 16);
+                            let current = 0;
+                            const update = () => {
+                                current += increment;
+                                if (current < target) {
+                                    counter.innerText = Math.ceil(current);
+                                    requestAnimationFrame(update);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            update();
+                        });
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            const statsSection = document.getElementById('stats-legacy');
+            if (statsSection) counterObserver.observe(statsSection);
+
+            // Subtle parallax on hero image
+            const heroImg = document.querySelector('.hero-parallax');
+            if (heroImg) {
+                window.addEventListener('scroll', () => {
+                    const scrolled = window.scrollY;
+                    heroImg.style.transform = `scale(1.1) translateY(${scrolled * 0.2}px)`;
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

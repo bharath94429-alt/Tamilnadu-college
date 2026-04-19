@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu College of Engineering (TCE)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#dbdad6",
+                        "secondary-fixed": "#ffe088",
+                        "on-error-container": "#93000a",
+                        "outline": "#74777f",
+                        "tertiary-fixed-dim": "#e5c285",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5b4312",
+                        "on-secondary-fixed-variant": "#574500",
+                        "background": "#faf9f5",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#745c00",
+                        "on-background": "#1b1c1a",
+                        "secondary-fixed-dim": "#e9c349",
+                        "error": "#ba1a1a",
+                        "secondary": "#735c00",
+                        "on-tertiary-fixed": "#271900",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#485f84",
+                        "primary-fixed": "#d5e3ff",
+                        "inverse-on-surface": "#f2f1ed",
+                        "tertiary-fixed": "#ffdea7",
+                        "outline-variant": "#c4c6cf",
+                        "inverse-primary": "#afc8f2",
+                        "on-surface-variant": "#44474e",
+                        "surface": "#faf9f5",
+                        "surface-bright": "#faf9f5",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#2a1b00",
+                        "on-primary-fixed": "#001b3b",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1b1c1a",
+                        "on-secondary-fixed": "#241a00",
+                        "primary-container": "#001e40",
+                        "surface-variant": "#e3e2df",
+                        "surface-container-low": "#f4f4f0",
+                        "on-tertiary-container": "#9f814b",
+                        "surface-container-highest": "#e3e2df",
+                        "primary-fixed-dim": "#afc8f2",
+                        "on-primary-container": "#6f87ae",
+                        "on-primary-fixed-variant": "#2f476b",
+                        "primary": "#000511",
+                        "surface-container-high": "#e9e8e4",
+                        "secondary-container": "#fed65b",
+                        "surface-container": "#efeeea",
+                        "tertiary": "#070400",
+                        "inverse-surface": "#2f312e"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "lg": "2px",
+                        "xl": "4px",
+                        "full": "4px"
+                    },
+                    fontFamily: {
+                        headline: ["Noto Serif", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .texture-overlay {
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.02"/%3E%3C/svg%3E');
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .reveal-delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .reveal-delay-300 {
+            transition-delay: 300ms;
+        }
+
+        /* Mobile Menu Utilities */
+        #mobile-menu {
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.open {
+            max-height: 500px;
+            /* Adjust according to content size */
+            opacity: 1;
+        }
+
+        /* Navbar Scrolled State */
+        nav.scrolled {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+        }
+
+        /* Apply Button Hover Animation */
+        .apply-btn {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .apply-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #735c00;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-out;
+            z-index: -1;
+        }
+
+        .apply-btn:hover::after {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface text-on-surface font-body antialiased relative selection:bg-secondary selection:text-on-secondary">
+    <div class="fixed inset-0 texture-overlay z-0"></div>
+
+    <!-- TopNavBar -->
+    <nav id="navbar"
+        class="fixed top-0 w-full z-50 bg-white/85 dark:bg-[#000511]/85 backdrop-blur-xl shadow-[0_24px_40px_-4px_rgba(0,0,0,0.05)] transition-all duration-300">
+        <div class="container mx-auto px-6 md:px-12 py-4 md:py-6 transition-all duration-300" id="nav-container">
+            <div class="flex justify-between items-center w-full">
+                <!-- Logo -->
+                <a href="index.html"
+                    class="flex items-center gap-3 cursor-pointer hover:scale-105 transition-transform origin-left">
+                    <img src="logo.png" alt="TCE Logo" class="h-12 md:h-16 w-auto">
+                    <span
+                        class="font-serif font-bold text-lg md:text-xl tracking-tight text-[#001e40] dark:text-white leading-none uppercase">
+                        Tamilnadu College <br class="hidden sm:block">of Engineering
+                    </span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex space-x-8">
+                    <a href="admissions.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Admissions</a>
+                    <a href="academics.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Academics</a>
+                    <a href="research.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Research</a>
+                    <a href="campus.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Campus</a>
+                    <a href="alumni.html"
+                        class="font-serif tracking-tight text-lg text-[#001e40] dark:text-slate-300 opacity-80 hover:opacity-100 hover:text-[#735c00] hover:-translate-y-0.5 transition-all duration-300">Alumni</a>
+                </div>
+
+                <!-- Desktop End Actions -->
+                <div class="hidden lg:flex items-center gap-6">
+                    <button id="search-open-btn" class="text-[#001e40] hover:text-[#735c00] transition-transform hover:scale-110" aria-label="Open Search">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+                    </button>
+                    <a href="admissions.html"
+                        class="apply-btn bg-[#001e40] text-white px-6 py-2 text-sm uppercase tracking-wider font-bold transition-all shadow-sm">
+                        <span>Apply Now</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden text-[#001e40] dark:text-white p-2">
+                    <span class="material-symbols-outlined text-3xl" id="menu-icon">menu</span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="lg:hidden mt-4 bg-white/5 dark:bg-black/5 rounded-lg">
+                <div class="flex flex-col space-y-4 py-4 px-2">
+                    <a href="admissions.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Admissions</a>
+                    <a href="academics.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Academics</a>
+                    <a href="research.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Research</a>
+                    <a href="campus.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Campus</a>
+                    <a href="alumni.html"
+                        class="mobile-link text-[#001e40] dark:text-white font-serif text-lg font-medium border-b border-gray-200 dark:border-gray-800 pb-2">Alumni</a>
+                    <div class="pt-4 flex items-center justify-between">
+                        <button id="search-open-btn-mobile" class="text-[#001e40] dark:text-white p-2" aria-label="Open Search">
+                            <span class="material-symbols-outlined">search</span>
+                        </button>
+                        <a href="admissions.html"
+                            class="bg-[#001e40] text-white px-6 py-3 rounded-sm text-sm uppercase tracking-wider font-bold flex-1 ml-4 shadow-md text-center">
+                            Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-[120px] md:pt-32">
+        <!-- Hero Section -->
+        <section
+            class="min-h-[85vh] md:min-h-[921px] flex items-center px-6 lg:px-24 mb-24 md:mb-32 max-w-[1920px] mx-auto relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full">
+                <!-- Text Content -->
+                <div class="lg:col-span-5 relative z-20 space-y-6 md:space-y-8 pr-0 lg:pr-8 reveal">
+                    <div class="inline-flex items-center gap-3">
+                        <span class="w-8 md:w-12 h-px bg-secondary"></span>
+                        <span
+                            class="text-secondary font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs">Established
+                            1984</span>
+                    </div>
+                    <h1
+                        class="font-headline text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-primary-container mb-4">
+                        TAMILNADU COLLEGE OF <br><span
+                            class="text-secondary inline-block hover:-translate-y-2 transition-transform duration-500">ENGINEERING</span>
+                    </h1>
+                    <div
+                        class="font-body text-sm md:text-base text-on-surface-variant max-w-lg leading-relaxed reveal reveal-delay-100 space-y-2">
+                        <p class="font-bold text-secondary">The First Self-Financing Engineering College in Tamilnadu
+                        </p>
+                        <p>Accredited with Grade 'A' by NAAC</p>
+                        <p class="text-xs md:text-sm text-on-surface-variant/80">(Approved by AICTE &amp; Affiliated to
+                            Anna University, Chennai)</p>
+                    </div>
+                    <div class="pt-4 md:pt-8 reveal reveal-delay-200">
+                        <a href="legacy.html"
+                            class="inline-flex items-center gap-4 text-primary-container font-bold uppercase tracking-widest text-xs md:text-sm hover:text-secondary transition-colors group">
+                            <span>Discover Our Legacy</span>
+                            <span
+                                class="material-symbols-outlined group-hover:translate-x-3 transition-transform duration-300">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Image Content -->
+                <div class="lg:col-span-7 relative w-full reveal reveal-delay-200">
+                    <div
+                        class="relative w-full aspect-square md:aspect-[4/3] bg-surface-container-low overflow-hidden rounded-sm group">
+                        <img src="apply_bg.jpg" alt="TCE Campus — Students walking to class"
+                            class="w-full h-full object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-1000 ease-out">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-tr from-primary/60 via-primary/20 to-transparent">
+                        </div>
+                    </div>
+                    <!-- Floating Stat Card -->
+                    <div
+                        class="absolute -bottom-8 -left-4 md:-bottom-12 md:-left-12 bg-surface p-6 md:p-8 border border-outline-variant/15 shadow-2xl w-64 md:w-72 reveal reveal-delay-300 hover:-translate-y-2 transition-transform duration-300">
+                        <p
+                            class="font-headline text-3xl md:text-4xl text-primary-container mb-1 md:mb-2 text-secondary">
+                            Grade A</p>
+                        <p class="font-body text-xs md:text-sm text-on-surface-variant uppercase tracking-wider">
+                            Accredited by NAAC</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Bar -->
+        <section id="stats" class="bg-primary-container py-16 md:py-24 text-on-primary relative overflow-hidden">
+            <!-- Decorative Elements -->
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2">
+            </div>
+
+            <div class="max-w-[1920px] mx-auto px-6 lg:px-24 relative z-10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-8 md:gap-12 md:divide-x divide-white/10">
+                    <div class="px-2 md:px-8 first:pl-0 reveal">
+                        <div class="flex items-end">
+                            <p class="font-headline text-4xl md:text-5xl mb-2 md:mb-4 text-secondary-fixed counter"
+                                data-target="42">0</p>
+                            <span
+                                class="font-headline text-2xl md:text-4xl text-secondary-fixed mb-2 md:mb-4 ml-1">+</span>
+                        </div>
+                        <p class="font-body text-xs md:text-sm uppercase tracking-[0.1em] text-white/70">Years of
+                            Academic Heritage</p>
+                    </div>
+                    <div class="px-2 md:px-8 reveal reveal-delay-100">
+                        <div class="flex items-end">
+                            <p class="font-headline text-4xl md:text-5xl mb-2 md:mb-4 text-secondary-fixed counter"
+                                data-target="98">0</p>
+                            <span
+                                class="font-headline text-2xl md:text-4xl text-secondary-fixed mb-2 md:mb-4 ml-1">%</span>
+                        </div>
+                        <p class="font-body text-xs md:text-sm uppercase tracking-[0.1em] text-white/70">Placement
+                            Success Rate</p>
+                    </div>
+                    <div class="px-2 md:px-8 reveal reveal-delay-200">
+                        <div class="flex items-end">
+                            <p class="font-headline text-4xl md:text-5xl mb-2 md:mb-4 text-secondary-fixed counter"
+                                data-target="120">0</p>
+                            <span
+                                class="font-headline text-2xl md:text-4xl text-secondary-fixed mb-2 md:mb-4 ml-1">+</span>
+                        </div>
+                        <p class="font-body text-xs md:text-sm uppercase tracking-[0.1em] text-white/70">Active Research
+                            Projects</p>
+                    </div>
+                    <div class="px-2 md:px-8 border-r-0 reveal reveal-delay-300">
+                        <div class="flex items-end">
+                            <p class="font-headline text-4xl md:text-5xl mb-2 md:mb-4 text-secondary-fixed counter"
+                                data-target="30">0</p>
+                            <span
+                                class="font-headline text-2xl md:text-4xl text-secondary-fixed mb-2 md:mb-4 ml-1">k+</span>
+                        </div>
+                        <p class="font-body text-xs md:text-sm uppercase tracking-[0.1em] text-white/70">Global Alumni
+                            Network</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic Disciplines (Bento Grid) -->
+        <section id="academics" class="py-24 md:py-32 bg-surface">
+            <div class="max-w-[1920px] mx-auto px-6 lg:px-24">
+                <div
+                    class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 md:mb-16 gap-6 md:gap-8 reveal">
+                    <div class="max-w-2xl">
+                        <h2
+                            class="font-headline text-4xl lg:text-5xl text-primary-container mb-4 md:mb-6 tracking-tight">
+                            Curated Disciplines</h2>
+                        <p class="font-body text-base md:text-lg text-on-surface-variant">Our academic programs are
+                            meticulously designed to bridge theoretical depth with practical innovation, preparing
+                            scholars for the challenges of tomorrow.</p>
+                    </div>
+                    <a href="research.html"
+                        class="inline-flex items-center gap-2 text-secondary font-bold uppercase tracking-wider text-xs md:text-sm border-b border-secondary pb-1 hover:text-primary-container hover:border-primary-container transition-colors group">
+                        Explore All Programs
+                        <span
+                            class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_outward</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+                    <!-- CSE - Large Flagship Card -->
+                    <div class="md:col-span-2 group relative bg-surface-container-low overflow-hidden min-h-[380px] reveal cursor-pointer shadow-sm hover:shadow-xl transition-shadow duration-500">
+                        <img src="dept_cse_1776499814489.png" alt="Computer Science Engineering"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/60 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8 md:p-10 w-full transform group-hover:-translate-y-2 transition-transform duration-500">
+                            <span class="inline-block bg-secondary text-white text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4 shadow-sm">Flagship</span>
+                            <h3 class="font-headline text-2xl md:text-3xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Computer Science Engineering</h3>
+                            <p class="text-white/80 font-body text-sm max-w-md opacity-90 group-hover:opacity-100 transition-opacity">Leading the frontier in artificial intelligence, cybersecurity, and computational theory.</p>
+                        </div>
+                    </div>
+
+                    <!-- Civil -->
+                    <div class="group relative bg-surface-container-low overflow-hidden min-h-[380px] p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 reveal reveal-delay-100 cursor-pointer">
+                        <img src="dept_civil_1776499829904.png" alt="Civil Engineering"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/40 to-transparent"></div>
+                        <div class="relative z-10 w-full transform group-hover:-translate-y-2 transition-transform duration-500">
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-4 group-hover:scale-110 transition-all duration-300 block" style="font-variation-settings: 'FILL' 0;">architecture</span>
+                            <h3 class="font-headline text-xl md:text-2xl text-white mb-3 group-hover:text-secondary-fixed transition-colors">Civil Engineering</h3>
+                            <p class="text-white/80 font-body text-sm opacity-90 group-hover:opacity-100 transition-opacity">Shaping sustainable infrastructure and modern urban environments.</p>
+                            <div class="mt-6 w-8 h-px bg-secondary-fixed group-hover:w-full transition-all duration-500 ease-out"></div>
+                        </div>
+                    </div>
+
+                    <!-- EEE -->
+                    <div class="group relative bg-surface-container-low overflow-hidden p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-500 min-h-[280px] reveal reveal-delay-200 cursor-pointer">
+                        <img src="dept_eee_1776499847940.png" alt="Electrical and Electronics Engineering"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/40 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-auto group-hover:rotate-12 transition-transform duration-300 block mb-4" style="font-variation-settings: 'FILL' 0;">bolt</span>
+                            <h3 class="font-headline text-lg md:text-xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Electrical &amp; Electronics Engineering</h3>
+                            <p class="text-white/80 font-body text-sm opacity-90">Powering the future through advanced systems design.</p>
+                        </div>
+                    </div>
+
+                    <!-- ECE -->
+                    <div class="group relative bg-surface-container-low overflow-hidden p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-500 min-h-[280px] reveal reveal-delay-200 cursor-pointer">
+                        <img src="dept_ece_1776501857137.png" alt="Electronics and Communication Engineering"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/40 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-auto group-hover:rotate-12 transition-transform duration-300 block mb-4" style="font-variation-settings: 'FILL' 0;">settings_input_antenna</span>
+                            <h3 class="font-headline text-lg md:text-xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Electronics &amp; Communication Engineering</h3>
+                            <p class="text-white/80 font-body text-sm opacity-90">Connecting the world through cutting-edge communication systems.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mech -->
+                    <div class="group relative bg-surface-container-low overflow-hidden p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-500 min-h-[280px] reveal reveal-delay-300 cursor-pointer">
+                        <img src="dept_mech_1776499865171.png" alt="Mechanical Engineering"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/40 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-auto group-hover:animate-pulse transition-all duration-300 block mb-4" style="font-variation-settings: 'FILL' 0;">precision_manufacturing</span>
+                            <h3 class="font-headline text-lg md:text-xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Mechanical Engineering</h3>
+                            <p class="text-white/80 font-body text-sm opacity-90">Innovation in robotics, materials, and thermal sciences.</p>
+                        </div>
+                    </div>
+
+                    <!-- ICE -->
+                    <div class="group relative overflow-hidden p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 min-h-[280px] reveal reveal-delay-100 cursor-pointer">
+                        <img src="dept_ice_1776499957756.png" alt="Instrumentation and Control Engineering"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/40 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-auto group-hover:scale-110 transition-transform duration-300 block mb-4" style="font-variation-settings: 'FILL' 0;">candlestick_chart</span>
+                            <h3 class="font-headline text-lg md:text-xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Instrumentation &amp; Control Engineering</h3>
+                            <p class="text-white/80 font-body text-sm">Pioneering automation, precision measurement, and advanced systems.</p>
+                        </div>
+                    </div>
+
+                    <!-- IT -->
+                    <div class="group relative overflow-hidden p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 min-h-[280px] reveal reveal-delay-100 cursor-pointer">
+                        <img src="dept_it_1776499972658.png" alt="Information Technology"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/40 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-auto group-hover:scale-110 transition-transform duration-300 block mb-4" style="font-variation-settings: 'FILL' 0;">router</span>
+                            <h3 class="font-headline text-lg md:text-xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Information Technology</h3>
+                            <p class="text-white/80 font-body text-sm">Leading network systems, web architectures, and cloud solutions.</p>
+                        </div>
+                    </div>
+
+                    <!-- AIDS - Large Card -->
+                    <div class="md:col-span-2 group relative overflow-hidden p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 min-h-[340px] reveal reveal-delay-100 cursor-pointer">
+                        <img src="dept_aids_1776499987158.png" alt="Artificial Intelligence and Data Science"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/40 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-auto group-hover:scale-110 transition-transform duration-300 block mb-4" style="font-variation-settings: 'FILL' 0;">psychology</span>
+                            <h3 class="font-headline text-2xl md:text-3xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Artificial Intelligence &amp; Data Science</h3>
+                            <p class="text-white/80 font-body text-sm max-w-lg">Driving innovation through machine learning, neural networks, and big data analytics.</p>
+                        </div>
+                    </div>
+
+                    <!-- Automobile -->
+                    <div class="group relative overflow-hidden p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 min-h-[340px] reveal reveal-delay-100 cursor-pointer">
+                        <img src="dept_auto_1776500002545.png" alt="Automobile Engineering"
+                            class="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000511] via-[#000511]/40 to-transparent"></div>
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-auto group-hover:scale-110 transition-transform duration-300 block mb-4" style="font-variation-settings: 'FILL' 0;">directions_car</span>
+                            <h3 class="font-headline text-xl md:text-2xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Automobile Engineering</h3>
+                            <p class="text-white/80 font-body text-sm">Designing next-gen automotive platforms and sustainable mobility solutions.</p>
+                        </div>
+                    </div>
+
+                    <!-- MBA - Full Width -->
+                    <div class="lg:col-span-3 group relative overflow-hidden p-8 md:p-10 flex flex-col justify-end shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 min-h-[280px] reveal reveal-delay-100 cursor-pointer">
+                        <img src="dept_mba_1776500151242.png" alt="Master of Business Administration"
+                            class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#000511] via-[#000511]/60 to-transparent"></div>
+                        <div class="relative z-10 max-w-2xl">
+                            <span class="inline-block bg-secondary text-white text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4 shadow-sm">MBA</span>
+                            <span class="material-symbols-outlined text-4xl text-secondary-fixed mb-4 block" style="font-variation-settings: 'FILL' 0;">business_center</span>
+                            <h3 class="font-headline text-2xl md:text-3xl text-white mb-2 group-hover:text-secondary-fixed transition-colors">Master of Business Administration</h3>
+                            <p class="text-white/80 font-body text-sm max-w-xl">Cultivating visionary leaders with strategic management skills and global enterprise acumen.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Campus Life Section -->
+        <section id="campus-life" class="py-24 bg-[#f2f3f5]">
+            <div class="max-w-[1920px] mx-auto px-6 lg:px-24">
+                <div class="mb-16 md:mb-20 reveal">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-[3px] bg-[#2e8b57]"></span>
+                        <span class="font-bold uppercase tracking-wider text-xs md:text-sm text-on-surface">Campus
+                            Life</span>
+                    </div>
+                    <h2 class="font-headline text-3xl md:text-4xl lg:text-5xl text-[#001e40] font-bold tracking-tight">
+                        Life at TCE</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 lg:gap-16">
+                    <!-- Item 1: Student Services -->
+                    <div class="flex flex-col items-center group cursor-pointer reveal">
+                        <div
+                            class="w-[240px] h-[240px] lg:w-[280px] lg:h-[280px] rounded-full bg-white p-[8px] lg:p-[10px] shadow-[0_0_20px_rgba(0,0,0,0.04)] border border-black/5 mb-6 md:mb-8 group-hover:-translate-y-2 group-hover:shadow-[0_15px_40px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out relative">
+                            <div class="w-full h-full rounded-full overflow-hidden relative">
+                                <div
+                                    class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
+                                </div>
+                                <img src="life5.jpg" alt="Student Services"
+                                    class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-700 ease-out">
+                            </div>
+                        </div>
+                        <h3
+                            class="font-bold text-lg md:text-xl text-[#001e40] group-hover:text-secondary transition-colors duration-300">
+                            Student Services</h3>
+                    </div>
+
+                    <!-- Item 2: Student Affairs -->
+                    <div class="flex flex-col items-center group cursor-pointer reveal reveal-delay-100">
+                        <div
+                            class="w-[240px] h-[240px] lg:w-[280px] lg:h-[280px] rounded-full bg-white p-[8px] lg:p-[10px] shadow-[0_0_20px_rgba(0,0,0,0.04)] border border-black/5 mb-6 md:mb-8 group-hover:-translate-y-2 group-hover:shadow-[0_15px_40px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out relative">
+                            <div class="w-full h-full rounded-full overflow-hidden relative">
+                                <div
+                                    class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
+                                </div>
+                                <img src="life3.jpg" alt="Student Affairs"
+                                    class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-700 ease-out">
+                            </div>
+                        </div>
+                        <h3
+                            class="font-bold text-lg md:text-xl text-[#001e40] group-hover:text-secondary transition-colors duration-300">
+                            Student Affairs</h3>
+                    </div>
+
+                    <!-- Item 3: Faculty Services -->
+                    <div class="flex flex-col items-center group cursor-pointer reveal reveal-delay-200">
+                        <div
+                            class="w-[240px] h-[240px] lg:w-[280px] lg:h-[280px] rounded-full bg-white p-[8px] lg:p-[10px] shadow-[0_0_20px_rgba(0,0,0,0.04)] border border-black/5 mb-6 md:mb-8 group-hover:-translate-y-2 group-hover:shadow-[0_15px_40px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out relative">
+                            <div class="w-full h-full rounded-full overflow-hidden relative">
+                                <div
+                                    class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
+                                </div>
+                                <img src="life2.jpg" alt="Faculty Services"
+                                    class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-700 ease-out">
+                            </div>
+                        </div>
+                        <h3
+                            class="font-bold text-lg md:text-xl text-[#001e40] group-hover:text-secondary transition-colors duration-300">
+                            Faculty Services</h3>
+                    </div>
+
+                    <!-- Item 4: Facilities -->
+                    <div class="flex flex-col items-center group cursor-pointer reveal reveal-delay-300">
+                        <div
+                            class="w-[240px] h-[240px] lg:w-[280px] lg:h-[280px] rounded-full bg-white p-[8px] lg:p-[10px] shadow-[0_0_20px_rgba(0,0,0,0.04)] border border-black/5 mb-6 md:mb-8 group-hover:-translate-y-2 group-hover:shadow-[0_15px_40px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out relative">
+                            <div class="w-full h-full rounded-full overflow-hidden relative">
+                                <div
+                                    class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
+                                </div>
+                                <img src="life4.jpg" alt="Facilities"
+                                    class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-700 ease-out">
+                            </div>
+                        </div>
+                        <h3
+                            class="font-bold text-lg md:text-xl text-[#001e40] group-hover:text-secondary transition-colors duration-300">
+                            Facilities</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CTA Section -->
+        <section class="py-24 bg-surface text-center px-6 reveal">
+            <h2 class="font-headline text-3xl md:text-4xl text-primary-container mb-6">Ready to shape the future?</h2>
+            <p class="font-body text-on-surface-variant mb-10 max-w-xl mx-auto">Join a community of innovators,
+                thinkers, and builders. Admissions for the academic year 2026-2027 are now open.</p>
+            <a href="admissions.html"
+                class="inline-block bg-secondary text-white px-8 py-3 text-sm uppercase tracking-wider font-bold shadow-lg hover:shadow-xl hover:bg-[#574500] hover:-translate-y-1 transition-all duration-300">
+                Start Your Journey
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-[#000511] w-full border-t border-[#735c00]/20 relative z-10 py-16 md:py-24 text-center md:text-left">
+        <div
+            class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 px-6 md:px-20 w-full max-w-[1920px] mx-auto reveal">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-4 mb-4 md:mb-6">
+                    <img src="logo.png" alt="TCE Logo" class="h-12 md:h-16 w-auto">
+                    <span
+                        class="font-serif font-bold text-lg md:text-2xl tracking-widest text-white leading-tight uppercase">
+                        TCE Coimbatore
+                    </span>
+                </div>
+                <p class="font-serif text-xs md:text-sm leading-relaxed text-slate-400 max-w-sm mx-auto md:mx-0">
+                    Sponsored by Tamilnadu Technical Education Foundation (Regd.) established in 1984. <br><br>
+                    © 2024 Tamil Nadu College of Engineering. All rights reserved.
+                </p>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1 md:mb-2 text-secondary-fixed">
+                    Legal</h4>
+                <a href="#"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Privacy
+                    Policy</a>
+                <a href="#"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">Mandatory
+                    Disclosure</a>
+                <a href="#"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">EOA
+                    Report - Engineering and Technology</a>
+                <a href="#"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-block w-max mx-auto md:mx-0">EOA
+                    Report - MBA</a>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-1 md:mb-2 text-secondary-fixed">
+                    Contact Us</h4>
+                <a href="mailto:info@tnce.ac.in"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-flex items-center gap-2 mx-auto md:mx-0">
+                    <span class="material-symbols-outlined text-[16px]">mail</span> info@tnce.ac.in
+                </a>
+                <a href="tel:+919345483338"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-flex items-center gap-2 mx-auto md:mx-0">
+                    <span class="material-symbols-outlined text-[16px]">phone_iphone</span> +91 93454 83338
+                </a>
+                <a href="tel:04212334944"
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 inline-flex items-center gap-2 mx-auto md:mx-0">
+                    <span class="material-symbols-outlined text-[16px]">call</span> 0421-2334944
+                </a>
+                <div
+                    class="font-serif text-sm leading-relaxed text-slate-400 opacity-80 inline-flex items-start gap-2 mt-2 text-left mx-auto md:mx-0 w-max max-w-[220px]">
+                    <span class="material-symbols-outlined text-[16px] mt-1 shrink-0">location_on</span>
+                    <span>Karumathampatti, Coimbatore 641659</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.contains('open');
+                if (isOpen) {
+                    mobileMenu.classList.remove('open');
+                    menuIcon.textContent = 'menu';
+                } else {
+                    mobileMenu.classList.add('open');
+                    menuIcon.textContent = 'close';
+                }
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    menuIcon.textContent = 'menu';
+                });
+            });
+
+            // 2. Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            const navContainer = document.getElementById('nav-container');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white/95', 'dark:bg-[#000511]/95');
+                    navContainer.classList.add('py-2', 'md:py-3');
+                    navContainer.classList.remove('py-4', 'md:py-6');
+                } else {
+                    navbar.classList.remove('bg-white/95', 'dark:bg-[#000511]/95');
+                    navContainer.classList.add('py-4', 'md:py-6');
+                    navContainer.classList.remove('py-2', 'md:py-3');
+                }
+            });
+
+            // 3. Scroll Reveal Animation Setup using Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once revealed
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+
+            // 4. Number Counter Animation for Stats
+            const counters = document.querySelectorAll('.counter');
+            let hasCounted = false;
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !hasCounted) {
+                        hasCounted = true; // count only once
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const duration = 2000; // ms
+                            const increment = target / (duration / 16); // 60fps
+
+                            let current = 0;
+                            const updateCounter = () => {
+                                current += increment;
+                                if (current < target) {
+                                    counter.innerText = Math.ceil(current);
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            updateCounter();
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsSection = document.getElementById('stats');
+            if (statsSection) {
+                counterObserver.observe(statsSection);
+            }
+
+            // 5. Search Modal
+            const searchData = [
+                { title: "Computer Science Engineering", url: "academics.html", tag: "Department" },
+                { title: "Civil Engineering", url: "academics.html", tag: "Department" },
+                { title: "Electrical & Electronics Engineering", url: "academics.html", tag: "Department" },
+                { title: "Electronics & Communication Engineering", url: "academics.html", tag: "Department" },
+                { title: "Mechanical Engineering", url: "academics.html", tag: "Department" },
+                { title: "Instrumentation & Control Engineering", url: "academics.html", tag: "Department" },
+                { title: "Information Technology", url: "academics.html", tag: "Department" },
+                { title: "Artificial Intelligence & Data Science", url: "academics.html", tag: "Department" },
+                { title: "Automobile Engineering", url: "academics.html", tag: "Department" },
+                { title: "Master of Business Administration", url: "academics.html", tag: "Department" },
+                { title: "Admissions", url: "admissions.html", tag: "Page" },
+                { title: "Apply Now", url: "apply.html", tag: "Page" },
+                { title: "Research & Innovation", url: "research.html", tag: "Page" },
+                { title: "Campus Life & Clubs", url: "campus.html", tag: "Page" },
+                { title: "Alumni", url: "alumni.html", tag: "Page" },
+                { title: "Electronics Robotics Lab", url: "research.html", tag: "Lab" },
+                { title: "Techno Lab", url: "research.html", tag: "Lab" },
+                { title: "Instrumentation & Control Unit Lab", url: "research.html", tag: "Lab" },
+                { title: "Microcontroller Lab", url: "research.html", tag: "Lab" },
+                { title: "Fluid Mechanical Lab", url: "research.html", tag: "Lab" },
+                { title: "Autotech Lab", url: "research.html", tag: "Lab" },
+                { title: "Thermodynamic Lab", url: "research.html", tag: "Lab" },
+                { title: "Power Electronics Lab", url: "research.html", tag: "Lab" },
+                { title: "Circuit Lab", url: "research.html", tag: "Lab" },
+                { title: "Music Club", url: "campus.html", tag: "Club" },
+                { title: "NSS", url: "campus.html", tag: "Club" },
+                { title: "Rotaract Club", url: "campus.html", tag: "Club" },
+                { title: "Youth Red Cross", url: "campus.html", tag: "Club" },
+            ];
+
+            function openSearch() {
+                document.getElementById('search-modal').classList.remove('hidden');
+                document.getElementById('search-modal').classList.add('flex');
+                document.getElementById('search-input').focus();
+                document.body.style.overflow = 'hidden';
+                renderSearchResults('');
+            }
+            function closeSearch() {
+                document.getElementById('search-modal').classList.add('hidden');
+                document.getElementById('search-modal').classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+            function renderSearchResults(query) {
+                const container = document.getElementById('search-results');
+                const filtered = query.trim() === ''
+                    ? searchData.slice(0, 8)
+                    : searchData.filter(d => d.title.toLowerCase().includes(query.toLowerCase()));
+                if (filtered.length === 0) {
+                    container.innerHTML = '<p class="text-on-surface-variant text-center py-8">No results found.</p>';
+                    return;
+                }
+                container.innerHTML = filtered.map(item => `
+                    <a href="${item.url}" class="flex items-center gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors group">
+                        <div class="bg-surface-container-low rounded-lg p-2 group-hover:bg-secondary/10 transition-colors">
+                            <span class="material-symbols-outlined text-secondary">${item.tag === 'Department' ? 'school' : item.tag === 'Lab' ? 'science' : item.tag === 'Club' ? 'groups' : 'link'}</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-on-surface group-hover:text-secondary transition-colors">${item.title}</p>
+                            <p class="text-xs text-on-surface-variant">${item.tag}</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant ml-auto group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </a>
+                `).join('');
+            }
+
+            document.getElementById('search-open-btn').addEventListener('click', openSearch);
+            if (document.getElementById('search-open-btn-mobile')) {
+                document.getElementById('search-open-btn-mobile').addEventListener('click', openSearch);
+            }
+            document.getElementById('search-close-btn').addEventListener('click', closeSearch);
+            document.getElementById('search-input').addEventListener('input', e => renderSearchResults(e.target.value));
+            document.getElementById('search-modal').addEventListener('click', e => {
+                if (e.target === document.getElementById('search-modal')) closeSearch();
+            });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+        });
+    </script>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/60 backdrop-blur-md p-4" role="dialog" aria-modal="true">
+        <div class="bg-surface w-full max-w-2xl rounded-2xl shadow-2xl border border-outline-variant/40 overflow-hidden">
+            <!-- Search Input -->
+            <div class="flex items-center gap-3 px-6 py-4 border-b border-outline-variant/30">
+                <span class="material-symbols-outlined text-secondary">search</span>
+                <input id="search-input" type="text" placeholder="Search departments, labs, clubs, pages…"
+                    class="flex-1 bg-transparent text-on-surface placeholder:text-on-surface-variant font-body text-base focus:outline-none">
+                <button id="search-close-btn" class="text-on-surface-variant hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <!-- Results -->
+            <div id="search-results" class="p-4 max-h-[60vh] overflow-y-auto space-y-1"></div>
+            <div class="px-6 py-3 border-t border-outline-variant/30 text-xs text-on-surface-variant flex gap-4">
+                <span><kbd class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-mono">↵</kbd> to visit</span>
+                <span><kbd class="bg-surface-container px-1.5 py-0.5 rounded text-[10px] font-mono">Esc</kbd> to close</span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
